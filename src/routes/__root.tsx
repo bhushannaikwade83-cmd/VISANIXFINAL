@@ -128,6 +128,7 @@ function RootComponent() {
   const router = useRouter();
   const [entranceReady, setEntranceReady] = useState(false);
   const isJourney = useRouterState({ select: state => state.location.pathname === "/" });
+  const { pathname, hash } = useRouterState({ select: state => ({ pathname: state.location.pathname, hash: state.location.hash }) });
 
   useEffect(() => {
     let active = true;
@@ -141,6 +142,18 @@ function RootComponent() {
     void openEntrance();
     return () => { active = false; };
   }, [router]);
+
+  useEffect(() => {
+    if (!hash || !entranceReady) return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(hash);
+      tries += 1;
+      if (target) { target.scrollIntoView({ behavior: "instant", block: "start" }); window.clearInterval(timer); }
+      else if (tries > 20) window.clearInterval(timer);
+    }, 120);
+    return () => window.clearInterval(timer);
+  }, [pathname, hash, entranceReady]);
 
   return (
     <QueryClientProvider client={queryClient}>

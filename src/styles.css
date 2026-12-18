@@ -165,3 +165,41 @@
  .page-hero h1{font-size:clamp(2.1rem,10.5vw,3.2rem)}
  main h1,main h2{overflow-wrap:break-word}
 }
+
+.footer address{font-style:normal;font-size:.85rem;line-height:1.7;color:color-mix(in oklab,var(--hero-foreground) 70%,transparent)}
+.footer .footer-right .footer-sub{margin-top:22px}
+
+/* Single-page Visanix / Trouvaille sections */
+.page-anchors{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--hero) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in oklab,var(--primary) 40%,transparent)}
+.page-anchors .site-container{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;justify-content:center}
+.page-anchors a{flex:none;padding:8px 16px;border-radius:999px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-foreground);border:1px solid transparent;transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast)}
+.page-anchors a:hover{color:var(--hero);background:var(--primary)}
+.anchor-section{scroll-margin-top:64px}
+.section-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 20px 44px rgba(11,16,40,.18)}
+.did-you-know{max-width:820px;margin:0 auto 10px;text-align:center}
+@media(max-width:640px){.page-anchors .site-container{justify-content:flex-start}}
+
+/* Reviews running slide (native CSS motion, pauses on hover) */
+.reviews-section{overflow:hidden}
+.reviews-marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.reviews-track{display:flex;width:max-content;gap:20px;align-items:stretch;animation:reviews-run 70s linear infinite}
+.reviews-copy{display:contents}
+.reviews-marquee:hover .reviews-track,.reviews-marquee:focus-within .reviews-track{animation-play-state:paused}
+.review-card{margin:0;flex:none;width:min(360px,82vw);padding:26px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);border-top:3px solid var(--primary);box-shadow:0 10px 30px rgba(11,16,40,.07)}
+.review-stars{display:flex;gap:3px;margin-bottom:12px;color:var(--primary)}.review-stars svg{width:16px;height:16px;fill:currentColor}
+.review-card blockquote{margin:0 0 16px;font-size:.92rem;line-height:1.7;color:var(--foreground)}
+.review-card figcaption{font-family:var(--font-display);font-size:1.05rem;color:var(--hero)}
+@keyframes reviews-run{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 10px))}}
+@media(prefers-reduced-motion:reduce){.reviews-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.reviews-track{animation:none}.reviews-copy{display:none}}
+
+/* Brands we work with: running logo strip on Home */
+.clients-section{overflow:hidden;background:var(--warm-ivory)}
+.clients-marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.clients-track{display:flex;width:max-content;gap:18px;align-items:stretch;animation:clients-run 60s linear infinite}
+.clients-copy{display:contents}
+.clients-marquee:hover .clients-track,.clients-marquee:focus-within .clients-track{animation-play-state:paused}
+.client-tile{flex:none;width:200px;height:112px;display:flex;align-items:center;justify-content:center;padding:18px 22px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 6px 18px rgba(11,16,40,.05)}
+.client-tile img{max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+@keyframes clients-run{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+@media(prefers-reduced-motion:reduce){.clients-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.clients-track{animation:none}.clients-copy{display:none}}
+.brand-grid .client-tile{width:auto;height:112px}
