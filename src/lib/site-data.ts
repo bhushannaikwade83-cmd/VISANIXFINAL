@@ -104,3 +104,5 @@ export const testimonials: { quote: string; name: string; rating?: number }[] = 
 ];
 export const news: { title: string; copy: string }[] = [];
 export const featuredProjects: { title: string; copy: string }[] = [];
+
+export const whatsappUrl = "https://wa.me/918591707679?text=" + encodeURIComponent("Hello VisaNix, I would like visa assistance.");

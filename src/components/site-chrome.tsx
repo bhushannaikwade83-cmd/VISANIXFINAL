@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import logoColor from "@/assets/visanix-logo-mark.png";
+import logoFull from "@/assets/visanix-logo-full.png";
 import logoWhite from "@/assets/visanix-logo-mark-white.png";
 
 function Wordmark({ venture = false }: { venture?: boolean }) {
@@ -48,7 +49,7 @@ export function Header() {
 
 export function Footer() {
   return <footer className="footer"><div className="site-container footer-grid">
-    <div><Wordmark venture /><p>Professional visa facilitation and travel documentation support.</p><p className="footer-mantra">Plan. Prepare. Travel.</p></div>
+    <div><span className="footer-logo-plate"><img src={logoFull} alt="VisaNix, Visa made effortless, a venture of Trouvaille" className="footer-logo-img" /></span><p>Professional visa facilitation and travel documentation support.</p><p className="footer-mantra">Plan. Prepare. Travel.</p></div>
     <div><h3>Quick links</h3><Link to="/home">Home</Link><Link to="/visanix">Visanix</Link><Link to="/trouvaille">Trouvaille</Link><Link to="/partners">Corporate and Travel Partners</Link><Link to="/destinations">Destinations</Link><Link to="/about">About us</Link><Link to="/news">News</Link><Link to="/faq">FAQ&rsquo;s</Link><Link to="/featured-projects">Projects</Link><Link to="/contact">Contact us</Link></div>
     <div><h3>Services</h3><Link to="/visanix" hash="visa-facilitation">Visa Facilitation</Link><Link to="/visanix" hash="meet-and-assist">Meet and Assist</Link><Link to="/trouvaille" hash="mice">MICE</Link><Link to="/visanix" hash="apostille-attestation">Apostille &amp; Attestation</Link><Link to="/visanix" hash="travel-insurance">Travel Insurance</Link><Link to="/trouvaille" hash="flights-and-stay">Flights and Stay</Link><Link to="/trouvaille" hash="holiday-packages">Holiday Packages</Link><Link to="/visanix" hash="passport-services">Passport Services</Link></div>
     <div className="footer-right"><h3>Our travel partner</h3><Link to="/trouvaille" className="trouvaille-word">TROUVAILLE</Link><p>Holidays · Flights · Hotels · Insurance · Passport · MICE</p><h3 className="footer-sub">Contact</h3><a href="tel:+918591707679">+91 85917 07679</a><a href="mailto:info@visanix.in">info@visanix.in</a><a href="mailto:operations@trouvailleservices.com">operations@trouvailleservices.com</a><address>Office no 35, Cine Prime Mall, Kanakiya Road, Beverly Park, Mira Road East, Thane 401107.</address></div>
