@@ -207,3 +207,14 @@
 /* Footer logo: full VisaNix logo on a light plate so the navy mark stays visible on the dark footer */
 .footer-logo-plate{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--warm-ivory);box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .footer-logo-img{display:block;width:min(260px,70vw);height:auto}
+
+/* Footer: Trouvaille logo (keeps its own orange background) */
+.footer-trouvaille-link{display:inline-block;line-height:0;border-radius:4px;overflow:hidden;transition:opacity var(--motion-fast) var(--motion-ease)}
+.footer-trouvaille-link:hover{opacity:.88}
+.footer-trouvaille-img{display:block;width:min(220px,70vw);height:auto}
+
+/* Footer social links */
+.footer-social{display:flex;gap:12px;margin-top:14px}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in oklab,var(--primary) 55%,transparent);color:var(--primary);transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease),transform var(--motion-fast) var(--motion-ease)}
+.footer-social a:hover{background:var(--primary);color:var(--hero);transform:translateY(-2px)}
+.footer-social svg{width:18px;height:18px}
