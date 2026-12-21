@@ -25,6 +25,7 @@ import { Route as ValuesRouteImport } from './routes/values'
 import { Route as VisanixRouteImport } from './routes/visanix'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as ApiAdminAuthRouteImport } from './routes/api/admin-auth'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -106,6 +107,11 @@ const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
   path: '/api/admin-auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => NewsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -116,7 +122,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/featured-projects': typeof FeaturedProjectsRoute
   '/home': typeof HomeRoute
-  '/news': typeof NewsRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
   '/team': typeof TeamRoute
   '/trouvaille': typeof TrouvailleRoute
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/visanix': typeof VisanixRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
+  '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,7 +141,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/featured-projects': typeof FeaturedProjectsRoute
   '/home': typeof HomeRoute
-  '/news': typeof NewsRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
   '/team': typeof TeamRoute
   '/trouvaille': typeof TrouvailleRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/visanix': typeof VisanixRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
+  '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -153,7 +161,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/featured-projects': typeof FeaturedProjectsRoute
   '/home': typeof HomeRoute
-  '/news': typeof NewsRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
   '/team': typeof TeamRoute
   '/trouvaille': typeof TrouvailleRoute
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/visanix': typeof VisanixRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
+  '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/visanix'
     | '/admin/dashboard'
     | '/api/admin-auth'
+    | '/news/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/visanix'
     | '/admin/dashboard'
     | '/api/admin-auth'
+    | '/news/$slug'
   id:
     | '__root__'
     | '/'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/visanix'
     | '/admin/dashboard'
     | '/api/admin-auth'
+    | '/news/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -228,7 +240,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FeaturedProjectsRoute: typeof FeaturedProjectsRoute
   HomeRoute: typeof HomeRoute
-  NewsRoute: typeof NewsRoute
+  NewsRoute: typeof NewsRouteWithChildren
   PartnersRoute: typeof PartnersRoute
   TeamRoute: typeof TeamRoute
   TrouvailleRoute: typeof TrouvailleRoute
@@ -351,6 +363,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof NewsRoute
+    }
   }
 }
 
@@ -364,6 +383,16 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface NewsRouteChildren {
+  NewsSlugRoute: typeof NewsSlugRoute
+}
+
+const NewsRouteChildren: NewsRouteChildren = {
+  NewsSlugRoute: NewsSlugRoute,
+}
+
+const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -373,7 +402,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FeaturedProjectsRoute: FeaturedProjectsRoute,
   HomeRoute: HomeRoute,
-  NewsRoute: NewsRoute,
+  NewsRoute: NewsRouteWithChildren,
   PartnersRoute: PartnersRoute,
   TeamRoute: TeamRoute,
   TrouvailleRoute: TrouvailleRoute,
