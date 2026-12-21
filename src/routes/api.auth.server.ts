@@ -1,10 +1,14 @@
 'use server';
 
-const API_URL = "https://api1.digitrixmedia.com/visanix/api";
-
 export async function loginAdmin(payload: { email: string; password: string }) {
   try {
-    const response = await fetch(`${API_URL}/admin-auth?action=login`, {
+    // For development, call local API route; for production, use deployed Vercel function
+    const isProduction = process.env.NODE_ENV === 'production';
+    const apiUrl = isProduction
+      ? 'https://www.visanix.in/api/admin.login'
+      : 'http://localhost:5175/api/admin.login';
+
+    const response = await fetch(apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
