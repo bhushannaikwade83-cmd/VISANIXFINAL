@@ -44,31 +44,17 @@ function AdminLogin() {
   };
 
   return (
-    <div className="admin-login-container" style={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      minHeight: "100vh",
-      background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      padding: "1rem"
-    }}>
-      <div className="admin-login-box" style={{
-        background: "white",
-        borderRadius: "1rem",
-        boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
-        maxWidth: "400px",
-        width: "100%",
-        padding: "2rem"
-      }}>
-        <div className="admin-login-header" style={{ textAlign: "center", marginBottom: "2rem" }}>
-          <Lock size={48} style={{ margin: "0 auto 1rem", color: "#667eea" }} />
-          <h1 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Admin Login</h1>
-          <p style={{ color: "#666", fontSize: "0.875rem" }}>VisaNix Admin Panel</p>
+    <div className="site-shell" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
+      <div className="site-container" style={{ maxWidth: "500px", width: "100%" }}>
+        <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+          <Lock size={48} style={{ margin: "0 auto 1rem", color: "var(--hero)" }} />
+          <h1 style={{ fontSize: "2rem", marginBottom: "0.5rem", fontWeight: "600" }}>Admin Login</h1>
+          <p style={{ color: "var(--muted-foreground)", fontSize: "0.95rem" }}>VisaNix Admin Panel</p>
         </div>
 
-        <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", fontWeight: "500" }}>
+        <form onSubmit={handleLogin} className="form-group" style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+          <div>
+            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", fontWeight: "500", marginBottom: "0.5rem" }}>
               <Mail size={16} />
               Email Address
             </label>
@@ -77,18 +63,21 @@ function AdminLogin() {
               placeholder="admin@visanix.in"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className="form-input"
               style={{
                 padding: "0.75rem",
-                border: "1px solid #ddd",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
                 fontSize: "1rem",
-                fontFamily: "inherit"
+                fontFamily: "inherit",
+                width: "100%",
+                boxSizing: "border-box"
               }}
             />
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", fontWeight: "500" }}>
+          <div>
+            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", fontWeight: "500", marginBottom: "0.5rem" }}>
               <Lock size={16} />
               Password
             </label>
@@ -97,20 +86,23 @@ function AdminLogin() {
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              className="form-input"
               style={{
                 padding: "0.75rem",
-                border: "1px solid #ddd",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
                 fontSize: "1rem",
-                fontFamily: "inherit"
+                fontFamily: "inherit",
+                width: "100%",
+                boxSizing: "border-box"
               }}
             />
           </div>
 
           {error && (
             <div style={{
-              background: "#fee",
-              color: "#c33",
+              background: "var(--destructive-light, #fee)",
+              color: "var(--destructive, #c33)",
               padding: "0.75rem",
               borderRadius: "0.5rem",
               fontSize: "0.875rem"
@@ -122,22 +114,15 @@ function AdminLogin() {
           <Button
             type="submit"
             disabled={loading}
-            style={{
-              background: "#667eea",
-              color: "white",
-              padding: "0.75rem 1rem",
-              border: "none",
-              borderRadius: "0.5rem",
-              fontSize: "1rem",
-              cursor: loading ? "not-allowed" : "pointer",
-              opacity: loading ? 0.6 : 1
-            }}
+            variant="hero"
+            className="!text-white"
+            style={{ width: "100%" }}
           >
             {loading ? "Logging in..." : "Login"}
           </Button>
         </form>
 
-        <div style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.75rem", color: "#999" }}>
+        <div style={{ textAlign: "center", marginTop: "2rem", fontSize: "0.75rem", color: "var(--muted-foreground)" }}>
           <p>© 2026 VisaNix • Admin Access Only</p>
         </div>
       </div>
