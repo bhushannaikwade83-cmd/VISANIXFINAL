@@ -41,7 +41,8 @@ function Contact() {
 
     // Validate required fields
     if (!formData.name.trim() || !formData.email.trim() || !formData.mobile.trim() ||
-        !formData.destination.trim() || !formData.purpose.trim() || !formData.date.trim()) {
+        !formData.destination.trim() || !formData.purpose.trim() || !formData.date.trim() ||
+        !formData.type.trim() || !formData.message.trim()) {
       setError("Please fill in all required fields");
       return;
     }
@@ -261,21 +262,23 @@ function Contact() {
           </div>
 
           <div className="form-wide">
-            <Label htmlFor="type">Visa type (optional)</Label>
+            <Label htmlFor="type">Visa type *</Label>
             <Input
               id="type"
               value={formData.type}
               onChange={handleChange}
+              required
             />
           </div>
 
           <div className="form-wide">
-            <Label htmlFor="message">Message (optional)</Label>
+            <Label htmlFor="message">Message *</Label>
             <Textarea
               id="message"
               rows={5}
               value={formData.message}
               onChange={handleChange}
+              required
             />
           </div>
 
