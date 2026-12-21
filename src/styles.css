@@ -258,3 +258,7 @@
 .partners-roof{padding-top:72px}
 .partners-roof{padding-bottom:0}
 .partners-roof + .cta-band{padding-top:72px}
+
+/* Contact page: office hours */
+.office-hours strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.1rem;color:var(--hero);margin-bottom:4px}
+.office-hours p{margin:0}
