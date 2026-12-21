@@ -26,9 +26,9 @@ function AdminLogin() {
     return <Outlet />;
   }
 
-  // Already logged in: go to the real dashboard route
+  // Already logged in: show dashboard
   if (isLoggedIn) {
-    return <Navigate to="/admin/dashboard" replace />;
+    return <AdminDashboard />;
   }
 
   const handleLogin = async (e: React.FormEvent) => {
