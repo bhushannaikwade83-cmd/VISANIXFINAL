@@ -398,3 +398,6 @@
 @media(max-width:640px){.dark-story{padding-bottom:24px}.metrics{padding-top:24px}}
 @media(max-width:640px){.metrics + .home-services{padding-top:56px}}
 @media(max-width:640px){.destination-band + .reviews-section{padding-top:56px}}
+
+/* CARES letters: light gold badge instead of a black background */
+.cares-grid strong{background:color-mix(in oklab,var(--primary) 14%,#fff);color:var(--primary);border:1.5px solid var(--primary)}
