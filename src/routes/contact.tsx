@@ -40,9 +40,8 @@ function Contact() {
     setError("");
 
     // Validate required fields
-    if (!formData.name.trim() || !formData.email.trim() || !formData.mobile.trim() ||
-        !formData.destination.trim() || !formData.purpose.trim() || !formData.date.trim() ||
-        !formData.type.trim()) {
+    if (!formData.name.trim() || !formData.mobile.trim() || !formData.email.trim() ||
+        !formData.destination.trim() || !formData.date.trim()) {
       setError("Please fill in all required fields");
       return;
     }
@@ -209,7 +208,7 @@ function Contact() {
           </div>
 
           <div>
-            <Label htmlFor="mobile">Mobile number</Label>
+            <Label htmlFor="mobile">Mobile number *</Label>
             <Input
               id="mobile"
               type="tel"
@@ -220,7 +219,7 @@ function Contact() {
           </div>
 
           <div>
-            <Label htmlFor="email">Email address</Label>
+            <Label htmlFor="email">Email address *</Label>
             <Input
               id="email"
               type="email"
@@ -231,7 +230,7 @@ function Contact() {
           </div>
 
           <div>
-            <Label htmlFor="destination">Destination</Label>
+            <Label htmlFor="destination">Destination *</Label>
             <Input
               id="destination"
               value={formData.destination}
@@ -241,17 +240,16 @@ function Contact() {
           </div>
 
           <div>
-            <Label htmlFor="purpose">Purpose of travel</Label>
+            <Label htmlFor="purpose">Purpose of travel (optional)</Label>
             <Input
               id="purpose"
               value={formData.purpose}
               onChange={handleChange}
-              required
             />
           </div>
 
           <div>
-            <Label htmlFor="date">Expected travel date</Label>
+            <Label htmlFor="date">Expected travel date *</Label>
             <Input
               id="date"
               type="date"
@@ -262,12 +260,11 @@ function Contact() {
           </div>
 
           <div className="form-wide">
-            <Label htmlFor="type">Visa type *</Label>
+            <Label htmlFor="type">Visa type (optional)</Label>
             <Input
               id="type"
               value={formData.type}
               onChange={handleChange}
-              required
             />
           </div>
 
