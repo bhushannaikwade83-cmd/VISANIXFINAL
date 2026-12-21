@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { loginAdmin } from "./-api.auth.server";
+import "@/lib/security";
 
 export const Route = createFileRoute("/admin")({
   component: AdminLogin,
@@ -24,10 +25,10 @@ function AdminLogin() {
       const result = await loginAdmin({ email, password });
 
       if (result.success && result.data?.token) {
-        localStorage.setItem("admin-token", result.data.token);
-        localStorage.setItem("admin-email", result.data.email);
-        localStorage.setItem("admin-username", result.data.username);
-        setError(""); // Clear any errors
+        sessionStorage.setItem("admin-token", result.data.token);
+        sessionStorage.setItem("admin-email", result.data.email);
+        sessionStorage.setItem("admin-username", result.data.username);
+        setError("");
         alert("Login successful! Welcome " + result.data.username);
         // TODO: Create /admin/dashboard page and uncomment below
         // navigate({ to: "/admin/dashboard" });
