@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { loginServerFn } from "./api.auth.server";
+import { loginAdmin } from "./api.auth.server";
 
 export const Route = createFileRoute("/admin")({
   component: AdminLogin,
@@ -27,7 +27,7 @@ function AdminLogin() {
     }
 
     try {
-      const result = await loginServerFn({ email, password });
+      const result = await loginAdmin({ email, password });
 
       if (result.success && result.data?.token) {
         localStorage.setItem("admin-token", result.data.token);

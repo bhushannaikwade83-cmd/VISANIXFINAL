@@ -1,8 +1,8 @@
-import { createServerFn } from '@tanstack/react-start/server';
+'use server';
 
 const API_URL = "https://api1.digitrixmedia.com/visanix/api";
 
-export const loginServerFn = createServerFn('POST /api/auth/login', async (payload: { email: string; password: string }) => {
+export async function loginAdmin(payload: { email: string; password: string }) {
   try {
     const response = await fetch(`${API_URL}/admin-auth?action=login`, {
       method: "POST",
@@ -22,9 +22,9 @@ export const loginServerFn = createServerFn('POST /api/auth/login', async (paylo
   } catch (error) {
     throw new Error(error instanceof Error ? error.message : "Login failed");
   }
-});
+}
 
-export const verifyTokenServerFn = createServerFn('POST /api/auth/verify', async (token: string) => {
+export async function verifyAdminToken(token: string) {
   try {
     const response = await fetch(`${API_URL}/admin-auth?action=verify`, {
       method: "POST",
@@ -44,4 +44,4 @@ export const verifyTokenServerFn = createServerFn('POST /api/auth/verify', async
   } catch (error) {
     throw new Error(error instanceof Error ? error.message : "Verification failed");
   }
-});
+}
