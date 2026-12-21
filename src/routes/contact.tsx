@@ -80,7 +80,11 @@ function Contact() {
     } finally {
       setLoading(false);
     }
-  }return <><PageHero compact eyebrow="Let's make your visa journey easier" title="Your destination. Our" accent="guidance." copy="Have a destination in mind? Tell us where you're going, why you're travelling and when you plan to travel. Our team will help you understand the next steps." image={hero}/><section className="section"><div className="site-container contact-grid"><aside><Eyebrow>Contact VisaNix</Eyebrow><h2>Visa made effortless.</h2><div className="contact-detail"><MapPin/><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Office+No.+35%2C+New+Cine+Prime+Mall%2C+Beverly+Park%2C+Kanakiya+Road%2C+Mira+Road+East%2C+Thane%2C+Maharashtra+401107" target="_blank" rel="noopener noreferrer">Office No. 35, New Cine Prime Mall, Beverly Park, Kanakiya Road, Mira Road East, Thane, Maharashtra 401107.</a></p></div><div className="contact-detail office-hours"><Clock/><div><strong>Doors Open</strong><p>Mon–Fri: 10:00 AM – 7:00 PM</p><p>Saturdays: 10:00 AM – 4:00 PM</p></div></div><div className="contact-detail"><Phone/><a href="tel:+918591707679">+91 85917 07679</a></div><div className="contact-detail"><Mail/><a href="mailto:info@visanix.in">info@visanix.in</a></div><div className="contact-detail"><Mail/><a href="mailto:operations@trouvailleservices.com">operations@trouvailleservices.com <small>(Trouvaille)</small></a></div><div className="contact-detail"><Globe/><a href="https://www.visanix.in">www.visanix.in</a></div><div className="contact-social"><span>Follow Trouvaille</span><div className="footer-social"><a href="https://www.instagram.com/trouvailleservices/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Instagram"><Instagram /></a><a href="https://www.linkedin.com/in/trouvaille-visa-services-b500b437a/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on LinkedIn"><Linkedin /></a><a href="https://www.facebook.com/profile.php?id=61597740876054" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Facebook"><Facebook /></a></div></div></aside>{sent ? (
+  }
+
+  return (
+    <>
+      <PageHero compact eyebrow="Let's make your visa journey easier" title="Your destination. Our" accent="guidance." copy="Have a destination in mind? Tell us where you're going, why you're travelling and when you plan to travel. Our team will help you understand the next steps." image={hero}/><section className="section"><div className="site-container contact-grid"><aside><Eyebrow>Contact VisaNix</Eyebrow><h2>Visa made effortless.</h2><div className="contact-detail"><MapPin/><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Office+No.+35%2C+New+Cine+Prime+Mall%2C+Beverly+Park%2C+Kanakiya+Road%2C+Mira+Road+East%2C+Thane%2C+Maharashtra+401107" target="_blank" rel="noopener noreferrer">Office No. 35, New Cine Prime Mall, Beverly Park, Kanakiya Road, Mira Road East, Thane, Maharashtra 401107.</a></p></div><div className="contact-detail office-hours"><Clock/><div><strong>Doors Open</strong><p>Mon–Fri: 10:00 AM – 7:00 PM</p><p>Saturdays: 10:00 AM – 4:00 PM</p></div></div><div className="contact-detail"><Phone/><a href="tel:+918591707679">+91 85917 07679</a></div><div className="contact-detail"><Mail/><a href="mailto:info@visanix.in">info@visanix.in</a></div><div className="contact-detail"><Mail/><a href="mailto:operations@trouvailleservices.com">operations@trouvailleservices.com <small>(Trouvaille)</small></a></div><div className="contact-detail"><Globe/><a href="https://www.visanix.in">www.visanix.in</a></div><div className="contact-social"><span>Follow Trouvaille</span><div className="footer-social"><a href="https://www.instagram.com/trouvailleservices/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Instagram"><Instagram /></a><a href="https://www.linkedin.com/in/trouvaille-visa-services-b500b437a/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on LinkedIn"><Linkedin /></a><a href="https://www.facebook.com/profile.php?id=61597740876054" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Facebook"><Facebook /></a></div></div></aside>{sent ? (
         <div className="success-panel">
           <CheckCircle2 />
           <h2>Thank you!</h2>
@@ -204,4 +208,9 @@ function Contact() {
             {loading ? "Sending..." : "Submit enquiry"}
           </Button>
         </form>
-      )}</div></section></>}
+      )}
+      </div>
+    </section>
+    </>
+  );
+}
