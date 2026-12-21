@@ -91,7 +91,7 @@
 
 .home-hero.visa-hero .hero-content{width:100%;margin:0;align-items:flex-start;padding-inline:clamp(20px,3vw,44px)}
 .home-hero.visa-hero{margin-top:0}
-.home-connect{padding:140px 0 90px;background:var(--hero);color:var(--hero-foreground);text-align:center}
+.home-connect{padding:140px 0 0;background:var(--hero);color:var(--hero-foreground);text-align:center}
 .connect-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:45px;margin:30px 0 40px}
 .connect-grid>div{display:grid;justify-items:center;gap:10px}
 .connect-grid span{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem)}
@@ -222,8 +222,7 @@
 .home-why{padding-top:72px}
 
 /* Home: tighter spacing between reviews and "Brands we work with" */
-.reviews-section{padding-bottom:0}
-.clients-section{padding-top:72px}
+
 .clients-section{padding-bottom:0}
 .home-cares{padding-top:72px}
 
@@ -256,8 +255,8 @@
 /* Partners page: tighter spacing between the two columns and "All services under one roof" */
 .partners-page{padding-bottom:0}
 .partners-roof{padding-top:72px}
-.partners-roof{padding-bottom:0}
-.partners-roof + .cta-band{padding-top:72px}
+
+
 
 /* Contact page: office hours */
 .office-hours strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.1rem;color:var(--hero);margin-bottom:4px}
@@ -274,16 +273,16 @@
 .region-list{display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
 .region-list > article{flex:0 0 calc(50% - 15px)}
 @media(max-width:1000px){.region-list > article{flex-basis:100%}}
-.home-cares{padding-bottom:0}
-.home-cares + .cta-band{padding-top:72px}
+
+
 
 /* Values page: tighter spacing between mission/vision and "Our values" */
-.values-mission{padding-bottom:0}
-.values-mission + .cares-section{padding-top:72px}
-.values-cares{padding-bottom:0}
-.values-cares + .section{padding-top:72px}
-.values-commit{padding-bottom:0}
-.values-commit + .cta-band{padding-top:72px}
+
+
+
+
+
+
 
 /* Values page: scroll-linked entrance animations (native; no effect where unsupported or under reduced motion) */
 @supports (animation-timeline: view()) {
@@ -345,3 +344,19 @@
 @keyframes values-letter-flip { from { opacity: 0; transform: perspective(400px) rotateX(-90deg); } to { opacity: 1; transform: none; } }
 @keyframes values-rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .values-cares .cares-grid > article, .values-cares .cares-grid > article strong, .values-cares .cares-grid > article strong::after { animation: none !important; } }
+
+/* Site-wide section rhythm: smaller vertical padding and no doubled padding where sections meet */
+.section{padding-top:72px;padding-bottom:72px}
+.dark-story,.dark-panel{padding:72px 0}
+.metrics{padding:72px 0 56px}
+.cares-section,.cta-band{padding:72px 0}
+.brand-bridge{padding:56px 0}
+.notice{padding:44px 0}
+.page-hero{padding-bottom:48px}
+.section + .section,.section + .cta-band,.section + .notice,.section + .dark-panel,.section + .dark-story,.section + .cares-section,.section + .metrics,.section + .brand-bridge,.section + .destination-band,.section + .scroll-journey,.dark-story + .section,.dark-story + .metrics,.metrics + .section,.cares-section + .cta-band,.cta-band + .footer,.page-hero + .section,.page-hero + .cta-band,.page-hero + .dark-panel,.page-hero + .notice,.page-hero + .brand-bridge,.page-hero + .metrics,.metrics + .cares-section,.destination-band + .section,.brand-bridge + .cta-band,.dark-panel + .section,.dark-panel + .notice,.notice + .section{padding-top:0}
+.section + .cta-band,.section + .notice{padding-top:0}
+
+/* Sections under the sticky section links on Visanix and Trouvaille */
+.anchor-section{padding-top:40px}
+.section{padding-top:64px;padding-bottom:56px}
+.reviews-section{padding-bottom:40px}
