@@ -1,9 +1,10 @@
 'use server';
 
+const PHP_API = 'https://api1.digitrixmedia.com/visanix/api';
+
 export async function loginAdmin(payload: { email: string; password: string }) {
   try {
-    // Call same-origin route that proxies to PHP API
-    const response = await fetch('/api/admin-auth?action=login', {
+    const response = await fetch(`${PHP_API}/admin-auth?action=login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -25,7 +26,7 @@ export async function loginAdmin(payload: { email: string; password: string }) {
 
 export async function verifyAdminToken(token: string) {
   try {
-    const response = await fetch(`${API_URL}/admin-auth?action=verify`, {
+    const response = await fetch(`${PHP_API}/admin-auth?action=verify`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
