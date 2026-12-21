@@ -18,8 +18,9 @@ function AdminDashboard() {
   const [newsList, setNewsList] = useState([]);
   const [showNewsForm, setShowNewsForm] = useState(false);
   const [editingNews, setEditingNews] = useState(null);
-  const [newsForm, setNewsForm] = useState({ title: "", content: "", excerpt: "", date_published: "", is_published: 1 });
+  const [newsForm, setNewsForm] = useState({ title: "", content: "", excerpt: "", date_published: "", featured_image: "", is_published: 1 });
   const [loading, setLoading] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   // Load news on component mount
   useEffect(() => {
@@ -113,9 +114,39 @@ function AdminDashboard() {
       content: news.content,
       excerpt: news.excerpt,
       date_published: news.date_published,
+      featured_image: news.featured_image || "",
       is_published: news.is_published
     });
     setShowNewsForm(true);
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append('image', file);
+
+      const token = sessionStorage.getItem("admin-token");
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/upload-image.php", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setNewsForm({...newsForm, featured_image: data.url});
+        alert("Image uploaded successfully!");
+      } else {
+        alert("Error: " + (data.error || "Failed to upload image"));
+      }
+    } catch (err) {
+      alert("Error uploading image: " + err.message);
+    }
+    setUploadingImage(false);
   };
 
   const handleLogout = () => {
@@ -153,6 +184,18 @@ function AdminDashboard() {
                 <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                   <input type="text" placeholder="News Title *" value={newsForm.title} onChange={(e) => setNewsForm({...newsForm, title: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
                   <input type="date" value={newsForm.date_published} onChange={(e) => setNewsForm({...newsForm, date_published: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+
+                  <div>
+                    <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "500", fontSize: "0.9rem" }}>Featured Image</label>
+                    <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploadingImage} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", width: "100%" }} />
+                    {newsForm.featured_image && (
+                      <div style={{ marginTop: "1rem" }}>
+                        <img src={newsForm.featured_image} alt="Featured" style={{ maxWidth: "200px", maxHeight: "150px", borderRadius: "6px" }} />
+                        <button onClick={() => setNewsForm({...newsForm, featured_image: ""})} style={{ marginTop: "0.5rem", padding: "0.5rem", background: "var(--destructive)", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}>Remove</button>
+                      </div>
+                    )}
+                  </div>
+
                   <textarea placeholder="News Content *" rows={6} value={newsForm.content} onChange={(e) => setNewsForm({...newsForm, content: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
                   <textarea placeholder="Short Excerpt (optional)" rows={3} value={newsForm.excerpt} onChange={(e) => setNewsForm({...newsForm, excerpt: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
                   <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
@@ -160,7 +203,7 @@ function AdminDashboard() {
                     <span>Publish</span>
                   </label>
                   <div style={{ display: "flex", gap: "1rem" }}>
-                    <Button onClick={handleSaveNews} variant="hero" disabled={loading}>{loading ? "Saving..." : "Save"}</Button>
+                    <Button onClick={handleSaveNews} variant="hero" disabled={loading || uploadingImage}>{loading ? "Saving..." : "Save"}</Button>
                     <Button onClick={() => { setShowNewsForm(false); setEditingNews(null); }} variant="outline">Cancel</Button>
                   </div>
                 </div>
