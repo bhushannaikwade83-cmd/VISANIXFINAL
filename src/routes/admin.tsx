@@ -2,8 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const API_URL = "https://api1.digitrixmedia.com/visanix/api";
+import { loginServerFn } from "./api.auth";
 
 export const Route = createFileRoute("/admin")({
   component: AdminLogin,
@@ -28,33 +27,19 @@ function AdminLogin() {
     }
 
     try {
-      const response = await fetch(`${API_URL}/admin-auth?action=login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-      });
+      const result = await loginServerFn({ email, password });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        setError(data.error || "Login failed. Please try again.");
-        setLoading(false);
-        return;
-      }
-
-      if (data.success && data.token) {
-        localStorage.setItem("admin-token", data.token);
-        localStorage.setItem("admin-email", data.email);
-        localStorage.setItem("admin-username", data.username);
+      if (result.success && result.data?.token) {
+        localStorage.setItem("admin-token", result.data.token);
+        localStorage.setItem("admin-email", result.data.email);
+        localStorage.setItem("admin-username", result.data.username);
 
         navigate({ to: "/admin/dashboard" });
       } else {
         setError("Login failed. Please try again.");
       }
     } catch (err) {
-      setError("Connection error. Please check your internet connection.");
+      setError(err instanceof Error ? err.message : "Login failed. Please try again.");
       console.error("Login error:", err);
     } finally {
       setLoading(false);
