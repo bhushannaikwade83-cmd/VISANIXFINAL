@@ -15,48 +15,78 @@ function generateToken($email) {
 try {
     $db = Database::getInstance()->getConnection();
 
+    if (!$db) {
+        error_log('Database connection failed');
+        sendResponse(['error' => 'Database connection failed', 'debug' => 'No DB connection'], 500);
+    }
+
     if ($method === 'POST' && $action === 'login') {
-        $data = json_decode(file_get_contents('php://input'), true) ?? [];
+        error_log('Login attempt started');
 
-        $error = validateInput($data, [
-            'email' => 'email',
-            'password' => ['minlength' => 6]
-        ]);
-        if ($error) sendResponse(['error' => $error], 400);
+        $input = file_get_contents('php://input');
+        error_log('Raw input: ' . $input);
 
-        $email = sanitizeInput($data['email']);
+        $data = json_decode($input, true) ?? [];
+        error_log('Decoded data: ' . json_encode($data));
+
+        if (empty($data['email']) || empty($data['password'])) {
+            error_log('Missing email or password');
+            sendResponse(['error' => 'Email and password required', 'debug' => 'Missing fields'], 400);
+        }
+
+        $email = $data['email'];
         $password = $data['password'];
+        error_log('Login attempt for email: ' . $email);
+
+        // Check if table exists
+        $table_check = $db->query("SHOW TABLES LIKE 'admin_users'");
+        if (!$table_check || $table_check->num_rows === 0) {
+            error_log('admin_users table does not exist');
+            sendResponse(['error' => 'admin_users table not found', 'debug' => 'Table missing'], 500);
+        }
 
         $stmt = $db->prepare("SELECT id, username, email, password_hash FROM admin_users WHERE email = ? AND is_active = 1 LIMIT 1");
         if (!$stmt) {
             error_log('Prepare failed: ' . $db->error);
-            sendResponse(['error' => 'Server error'], 500);
+            sendResponse(['error' => 'Database error', 'debug' => $db->error], 500);
         }
 
         $stmt->bind_param("s", $email);
-        $stmt->execute();
+        if (!$stmt->execute()) {
+            error_log('Execute failed: ' . $stmt->error);
+            sendResponse(['error' => 'Query failed', 'debug' => $stmt->error], 500);
+        }
+
         $result = $stmt->get_result();
         $user = $result->fetch_assoc();
         $stmt->close();
 
-        if (!$user || !password_verify($password, $user['password_hash'])) {
-            http_response_code(401);
-            error_log("Failed login attempt for email: $email");
-            sendResponse(['error' => 'Invalid email or password'], 401);
+        if (!$user) {
+            error_log("User not found for email: $email");
+            sendResponse(['error' => 'Invalid email or password', 'debug' => 'User not found'], 401);
         }
 
+        if (!password_verify($password, $user['password_hash'])) {
+            error_log("Password verification failed for email: $email");
+            sendResponse(['error' => 'Invalid email or password', 'debug' => 'Password mismatch'], 401);
+        }
+
+        error_log("Login successful for email: $email");
         $token = generateToken($user['email']);
 
         $update_stmt = $db->prepare("UPDATE admin_users SET last_login = NOW() WHERE id = ?");
-        $update_stmt->bind_param("i", $user['id']);
-        $update_stmt->execute();
-        $update_stmt->close();
+        if ($update_stmt) {
+            $update_stmt->bind_param("i", $user['id']);
+            $update_stmt->execute();
+            $update_stmt->close();
+        }
 
         sendResponse([
             'success' => true,
             'token' => $token,
             'username' => $user['username'],
-            'email' => $user['email']
+            'email' => $user['email'],
+            'message' => 'Login successful'
         ]);
     }
 
