@@ -22,7 +22,7 @@ function AdminDashboard() {
   };
 
   const menuItems = [
-    { id: "news", label: "Connect News", icon: Bell, description: "Manage and publish news" },
+    { id: "news", label: "News", icon: Bell, description: "Manage and publish news" },
     { id: "enquiries", label: "Enquiries", icon: MessageSquare, description: "View form submissions" },
     { id: "users", label: "Users", icon: Users, description: "Manage admin users" },
     { id: "settings", label: "Settings", icon: Settings, description: "System settings" },
@@ -33,7 +33,7 @@ function AdminDashboard() {
       case "news":
         return (
           <div style={{ padding: "2rem" }}>
-            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>Connect News</h2>
+            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>News</h2>
             <p style={{ color: "var(--muted-foreground)", marginBottom: "2rem" }}>Manage and publish news updates</p>
             <div style={{ background: "var(--muted)", padding: "2rem", borderRadius: "8px", textAlign: "center", color: "var(--muted-foreground)" }}>
               <p>Coming soon...</p>
