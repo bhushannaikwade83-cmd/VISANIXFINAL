@@ -32,13 +32,12 @@ function AdminDashboard() {
   const loadNews = async () => {
     setLoading(true);
     try {
-      const token = sessionStorage.getItem("admin-token");
-      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/news-api.php?action=list&limit=100", {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/news-api.php?action=list&limit=100");
       const data = await response.json();
       if (data.success) {
         setNewsList(data.data || []);
+      } else {
+        console.error("Error loading news:", data.error);
       }
     } catch (err) {
       console.error("Error loading news:", err);
