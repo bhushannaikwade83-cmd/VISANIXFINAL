@@ -8,9 +8,9 @@ function initials(name: string) {
 
 function Card({ name, quote, rating = 5 }: { name: string; quote: string; rating?: number }) {
   return <figure className="review-card">
-    <Quote className="review-quote-mark" aria-hidden="true" />
+    <span className="review-quote-icon" aria-hidden="true"><Quote /></span>
+    <blockquote>&ldquo;{quote}&rdquo;</blockquote>
     <div className="review-stars" role="img" aria-label={`${rating} out of 5 stars`}>{Array.from({ length: rating }, (_, i) => <Star key={i} />)}</div>
-    <blockquote>{quote}</blockquote>
     <figcaption><span className="review-avatar" aria-hidden="true">{initials(name)}</span><span><strong>{name}</strong><small>Verified client</small></span></figcaption>
   </figure>;
 }
