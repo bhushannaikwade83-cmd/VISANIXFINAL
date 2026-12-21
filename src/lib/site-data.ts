@@ -59,7 +59,7 @@ export const whyChoose = [
   ["Individual and corporate support", "Services for travellers, businesses and travel partners."],
 ];
 
-export const destinations = ["Europe", "North & South America", "Asia", "Middle East", "Australia & New Zealand"];
+export const destinations = ["Europe", "North & South America", "Asia", "Australia & New Zealand", "Middle East"];
 
 export const faq = [
   ["What does VisaNix do?", "VisaNix provides visa facilitation, documentation assistance, application guidance, Apostille and Attestation support and related travel documentation services."],
