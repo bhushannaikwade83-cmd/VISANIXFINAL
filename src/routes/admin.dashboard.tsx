@@ -76,7 +76,30 @@ function AdminDashboard() {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }} className="admin-panel">
+      <style>{`
+        .admin-panel {
+          background-image: none !important;
+          overflow: hidden !important;
+        }
+        .admin-panel::before,
+        .admin-panel::after {
+          display: none !important;
+        }
+        body::before,
+        body::after,
+        html::before,
+        html::after {
+          display: none !important;
+        }
+        img[src*="visanix"],
+        img[src*="logo"],
+        img[alt*="logo"],
+        [class*="logo"],
+        [id*="logo"] {
+          display: none !important;
+        }
+      `}</style>
       {/* Sidebar */}
       <div
         style={{
