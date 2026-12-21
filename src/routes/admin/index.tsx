@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { loginAdmin } from "./-api.auth.server";
 import "@/lib/security";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/admin/")({
   component: AdminLogin,
 });
 
