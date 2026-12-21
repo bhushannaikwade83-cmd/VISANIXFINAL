@@ -392,3 +392,6 @@
 
 /* Home: "Discover our values" centred under the CARES cards */
 .home-cares .site-container > a{display:flex;width:max-content;margin-left:auto;margin-right:auto}
+
+/* Phones: the story photo no longer overlaps the metrics below it */
+@media(max-width:640px){.story-image{margin-bottom:0}}
