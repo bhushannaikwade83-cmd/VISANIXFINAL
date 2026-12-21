@@ -130,7 +130,7 @@ function AdminDashboard() {
       formData.append('image', file);
 
       const token = sessionStorage.getItem("admin-token");
-      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/upload-image.php", {
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/news_upload_image.php", {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData
