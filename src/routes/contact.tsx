@@ -268,8 +268,8 @@ function Contact() {
           >
             {loading ? "Sending..." : "Submit enquiry"}
           </Button>
-          </form>
-          ) : null}
+        </form>
+        )}
         </div>
       </section>
     </>
