@@ -23,7 +23,7 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as TrouvailleRouteImport } from './routes/trouvaille'
 import { Route as ValuesRouteImport } from './routes/values'
 import { Route as VisanixRouteImport } from './routes/visanix'
-import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as ApiAdminAuthRouteImport } from './routes/api/admin-auth'
 
 const IndexRoute = IndexRouteImport.update({
