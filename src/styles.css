@@ -395,3 +395,4 @@
 
 /* Phones: the story photo no longer overlaps the metrics below it */
 @media(max-width:640px){.story-image{margin-bottom:0}}
+@media(max-width:640px){.dark-story{padding-bottom:24px}.metrics{padding-top:24px}}
