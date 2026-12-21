@@ -2,7 +2,7 @@ import { Eyebrow, ScriptWord } from "@/components/page-primitives";
 import { brandsWeWorkWith } from "@/lib/site-data";
 
 function Logo({ name, logo }: { name: string; logo: string }) {
-  return <div className="client-tile"><img src={logo} alt={name} loading="lazy" /></div>;
+  return <figure className="client-tile"><span className="client-logo"><img src={logo} alt={name} loading="lazy" /></span><figcaption>{name}</figcaption></figure>;
 }
 
 export function ClientsMarquee() {
