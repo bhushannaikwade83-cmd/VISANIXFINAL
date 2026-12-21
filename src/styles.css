@@ -330,3 +330,18 @@
 }
 @keyframes values-text-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { :is(.values-hero, .values-mission, .values-cares, .values-commit, .values-commit + .cta-band) :is(h1, h2, h3, p, .eyebrow, li, strong, small) { animation: none !important; } }
+
+/* CARES cards: each card wipes in from the bottom, its letter flips in, and a gold rule draws beneath it */
+@supports (animation-timeline: view()) {
+  .values-cares .cares-grid > article { animation: values-card-wipe linear both; animation-timeline: view(); animation-range: entry 6% entry 46%; }
+  .values-cares .cares-grid > article:nth-child(2) { animation-range: entry 12% entry 52%; }
+  .values-cares .cares-grid > article:nth-child(3) { animation-range: entry 18% entry 58%; }
+  .values-cares .cares-grid > article:nth-child(4) { animation-range: entry 24% entry 64%; }
+  .values-cares .cares-grid > article:nth-child(5) { animation-range: entry 30% entry 70%; }
+  .values-cares .cares-grid > article strong { animation: values-letter-flip linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+  .values-cares .cares-grid > article strong::after { content: ""; display: block; height: 2px; width: 46px; margin-top: 10px; background: var(--primary); transform-origin: left; animation: values-rule-draw linear both; animation-timeline: view(); animation-range: entry 16% entry 56%; }
+}
+@keyframes values-card-wipe { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(24px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes values-letter-flip { from { opacity: 0; transform: perspective(400px) rotateX(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes values-rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .values-cares .cares-grid > article, .values-cares .cares-grid > article strong, .values-cares .cares-grid > article strong::after { animation: none !important; } }
