@@ -270,5 +270,7 @@
 .page-hero.compact img{aspect-ratio:1.5;max-height:380px}
 @media(max-width:640px){.page-hero.compact{padding:100px 0 30px}.page-hero.compact h1{font-size:2.3rem}}
 
-/* Destinations: with an odd number of cards, the last one spans the full row instead of leaving a gap */
-.region-list > article:last-child:nth-child(odd){grid-column:1/-1}
+/* Destinations: equal-size cards in rows of two; an odd last card is centred on its own row */
+.region-list{display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
+.region-list > article{flex:0 0 calc(50% - 15px)}
+@media(max-width:1000px){.region-list > article{flex-basis:100%}}
