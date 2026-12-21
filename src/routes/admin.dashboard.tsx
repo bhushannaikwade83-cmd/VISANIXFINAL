@@ -168,26 +168,46 @@ function AdminDashboard() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    console.log("📸 Uploading image:", file.name, "(" + (file.size / 1024).toFixed(2) + " KB)");
+
     setUploadingImage(true);
     try {
       const formData = new FormData();
       formData.append('image', file);
 
       const token = sessionStorage.getItem("admin-token");
-      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/news_upload_image.php", {
+      console.log("🔑 Token from storage:", token ? "✅ Present (" + token.substring(0, 30) + "...)" : "❌ Missing");
+
+      const url = "https://api1.digitrixmedia.com/visanix/api/news_upload_image.php";
+      console.log("📍 Upload URL:", url);
+      console.log("📋 Headers:", { Authorization: `Bearer ${token}` });
+
+      const response = await fetch(url, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData
       });
 
-      const data = await response.json();
+      console.log("📡 Response Status:", response.status);
+
+      const text = await response.text();
+      console.log("📝 Raw Response:", text);
+
+      const data = JSON.parse(text);
+      console.log("✅ Parsed JSON:", data);
+
       if (data.success) {
+        console.log("🎉 Image uploaded successfully!");
+        console.log("🔗 Image URL:", data.url);
         setNewsForm({...newsForm, featured_image: data.url});
         alert("Image uploaded successfully!");
       } else {
+        console.error("❌ Upload Error:", data.error);
         alert("Error: " + (data.error || "Failed to upload image"));
       }
     } catch (err) {
+      console.error("❌ Exception:", err);
+      console.error("❌ Stack:", err.stack);
       alert("Error uploading image: " + err.message);
     }
     setUploadingImage(false);
