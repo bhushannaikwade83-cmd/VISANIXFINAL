@@ -232,3 +232,6 @@
 .contact-social>span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:8px}
 .contact-social .footer-social{margin-top:0}
 .contact-detail small{font-size:.72rem;color:var(--muted-foreground)}
+
+/* Two-column sections: highlighted words wrap inside their column instead of running into the next one */
+.two-copy .script-word{white-space:normal}
