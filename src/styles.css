@@ -284,3 +284,27 @@
 .values-cares + .section{padding-top:72px}
 .values-commit{padding-bottom:0}
 .values-commit + .cta-band{padding-top:72px}
+
+/* Values page: scroll-linked entrance animations (native; no effect where unsupported or under reduced motion) */
+@supports (animation-timeline: view()) {
+  .values-mission .two-copy > article:nth-child(1) { animation: values-from-left linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .values-mission .two-copy > article:nth-child(2) { animation: values-from-right linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .values-cares .section-heading { animation: values-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  .values-cares .cares-grid > article { animation: values-rise linear both; animation-timeline: view(); animation-range: entry 8% entry 50%; }
+  .values-cares .cares-grid > article:nth-child(2) { animation-range: entry 14% entry 56%; }
+  .values-cares .cares-grid > article:nth-child(3) { animation-range: entry 20% entry 62%; }
+  .values-cares .cares-grid > article:nth-child(4) { animation-range: entry 26% entry 68%; }
+  .values-cares .cares-grid > article:nth-child(5) { animation-range: entry 32% entry 74%; }
+  .values-cares .cares-grid > article strong { animation: values-letter linear both; animation-timeline: view(); animation-range: entry 10% entry 55%; }
+  .values-commit .site-container > * { animation: values-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  .commitment-list li { animation: values-from-left linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+  .commitment-list li:nth-child(2) { animation-range: entry 16% entry 56%; }
+  .commitment-list li:nth-child(3) { animation-range: entry 22% entry 62%; }
+  .commitment-list li:nth-child(4) { animation-range: entry 28% entry 68%; }
+  .commitment-list li:nth-child(5) { animation-range: entry 34% entry 74%; }
+}
+@keyframes values-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes values-from-left { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+@keyframes values-from-right { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes values-letter { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .values-mission *, .values-cares *, .values-commit *, .commitment-list li { animation: none !important; } }
