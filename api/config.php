@@ -12,16 +12,18 @@ define('UPLOAD_DIR', dirname(__DIR__) . '/uploads/');
 define('UPLOAD_URL', 'https://api1.digitrixmedia.com/visanix/uploads/');
 define('JWT_SECRET', $env['JWT_SECRET'] ?? getenv('JWT_SECRET') ?: 'your-secret-key-change-this-in-production');
 
-// CORS Headers - Allow all origins
+// CORS Headers - Kashedi's proven pattern
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, Accept');
 header('Access-Control-Allow-Credentials: true');
-header('Content-Type: application/json; charset=utf-8');
+header('Content-Type: application/json');
+header('Access-Control-Max-Age: 86400');
+
+// Disable caching for API responses
 header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
-header('Access-Control-Max-Age: 86400');
 
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
