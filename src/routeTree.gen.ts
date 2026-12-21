@@ -23,6 +23,7 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as TrouvailleRouteImport } from './routes/trouvaille'
 import { Route as ValuesRouteImport } from './routes/values'
 import { Route as VisanixRouteImport } from './routes/visanix'
+import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
 import { Route as ApiAdminAuthRouteImport } from './routes/api/admin-auth'
 
 const IndexRoute = IndexRouteImport.update({
@@ -95,6 +96,11 @@ const VisanixRoute = VisanixRouteImport.update({
   path: '/visanix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
   id: '/api/admin-auth',
   path: '/api/admin-auth',
@@ -104,7 +110,7 @@ const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/faq': typeof FaqRoute
@@ -116,12 +122,13 @@ export interface FileRoutesByFullPath {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/faq': typeof FaqRoute
@@ -133,13 +140,14 @@ export interface FileRoutesByTo {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/faq': typeof FaqRoute
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
 }
 export interface FileRouteTypes {
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
+    | '/admin/dashboard'
     | '/api/admin-auth'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
+    | '/admin/dashboard'
     | '/api/admin-auth'
   id:
     | '__root__'
@@ -204,13 +215,14 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
+    | '/admin/dashboard'
     | '/api/admin-auth'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   DestinationsRoute: typeof DestinationsRoute
   FaqRoute: typeof FaqRoute
@@ -325,6 +337,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisanixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/api/admin-auth': {
       id: '/api/admin-auth'
       path: '/api/admin-auth'
@@ -335,10 +354,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminDashboardRoute: typeof AdminDashboardRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminDashboardRoute: AdminDashboardRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   DestinationsRoute: DestinationsRoute,
   FaqRoute: FaqRoute,

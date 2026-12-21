@@ -30,9 +30,7 @@ function AdminLogin() {
         sessionStorage.setItem("admin-username", result.data.username);
         setError("");
         alert("Login successful! Welcome " + result.data.username);
-        // TODO: Create /admin/dashboard page and uncomment below
-        // navigate({ to: "/admin/dashboard" });
-        navigate({ to: "/" });
+        navigate({ to: "/admin/dashboard" });
       } else {
         setError("Login failed. Please try again.");
       }
