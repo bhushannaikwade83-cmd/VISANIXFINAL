@@ -21,6 +21,7 @@ function AdminDashboard() {
   const [newsForm, setNewsForm] = useState({ title: "", content: "", excerpt: "", date_published: "", featured_image: "", is_published: 1 });
   const [loading, setLoading] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState("");
 
   // Load news on component mount
   useEffect(() => {
@@ -250,12 +251,146 @@ function AdminDashboard() {
                   <input type="date" value={newsForm.date_published} onChange={(e) => setNewsForm({...newsForm, date_published: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
 
                   <div>
-                    <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "500", fontSize: "0.9rem" }}>Featured Image</label>
-                    <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploadingImage} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", width: "100%" }} />
+                    <style>{`
+                      @keyframes pulse {
+                        0%, 100% { opacity: 1; }
+                        50% { opacity: 0.5; }
+                      }
+                      @keyframes slideIn {
+                        from { opacity: 0; transform: translateY(10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                      }
+                      .upload-btn {
+                        background: var(--primary);
+                        color: white;
+                        padding: 0.75rem 1.5rem;
+                        border: 2px dashed var(--primary);
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-weight: 600;
+                        transition: all 0.3s ease;
+                        display: inline-block;
+                      }
+                      .upload-btn:hover {
+                        background: var(--hero);
+                        border-color: var(--hero);
+                        transform: translateY(-2px);
+                      }
+                      .upload-btn:disabled {
+                        opacity: 0.5;
+                        cursor: not-allowed;
+                      }
+                      .upload-loading {
+                        animation: pulse 1.5s infinite;
+                      }
+                      .upload-preview {
+                        animation: slideIn 0.5s ease;
+                        margin-top: 1rem;
+                        padding: 1rem;
+                        border-radius: 8px;
+                        background: rgba(34, 197, 94, 0.1);
+                        border: 2px solid var(--primary);
+                      }
+                      .upload-preview img {
+                        max-width: 200px;
+                        max-height: 150px;
+                        border-radius: 6px;
+                        display: block;
+                      }
+                      .upload-success {
+                        margin-top: 0.75rem;
+                        padding: 0.75rem;
+                        background: rgba(34, 197, 94, 0.2);
+                        color: var(--hero);
+                        border-radius: 6px;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                      }
+                      .remove-btn {
+                        margin-top: 0.75rem;
+                        padding: 0.5rem 1rem;
+                        background: var(--destructive);
+                        color: white;
+                        border: none;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        font-weight: 600;
+                        transition: all 0.3s ease;
+                      }
+                      .remove-btn:hover {
+                        opacity: 0.8;
+                        transform: scale(1.05);
+                      }
+                      .upload-error {
+                        margin-top: 1rem;
+                        padding: 1rem;
+                        background: rgba(220, 38, 38, 0.1);
+                        border: 2px solid var(--destructive);
+                        border-radius: 8px;
+                        color: var(--destructive);
+                        animation: slideIn 0.5s ease;
+                      }
+                      .retry-btn {
+                        margin-top: 0.75rem;
+                        padding: 0.5rem 1rem;
+                        background: var(--destructive);
+                        color: white;
+                        border: none;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        font-weight: 600;
+                        transition: all 0.3s ease;
+                      }
+                      .retry-btn:hover {
+                        opacity: 0.8;
+                      }
+                    `}</style>
+
+                    <input
+                      type="file"
+                      id="image-input"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      disabled={uploadingImage}
+                      style={{ display: "none" }}
+                    />
+
+                    {!newsForm.featured_image && !uploadingImage && (
+                      <button
+                        onClick={() => document.getElementById('image-input')?.click()}
+                        className="upload-btn"
+                        disabled={uploadingImage}
+                      >
+                        📷 Add Photo
+                      </button>
+                    )}
+
+                    {uploadingImage && (
+                      <div style={{ marginTop: "1rem", textAlign: "center" }}>
+                        <div className="upload-loading" style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>
+                          ⏳
+                        </div>
+                        <p style={{ color: "var(--muted-foreground)", fontWeight: "600" }}>Uploading photo...</p>
+                        <div style={{ marginTop: "0.75rem", width: "100%", height: "4px", background: "var(--border)", borderRadius: "2px", overflow: "hidden" }}>
+                          <div style={{ height: "100%", background: "var(--primary)", animation: "pulse 1.5s infinite", width: "30%" }}></div>
+                        </div>
+                      </div>
+                    )}
+
                     {newsForm.featured_image && (
-                      <div style={{ marginTop: "1rem" }}>
-                        <img src={newsForm.featured_image} alt="Featured" style={{ maxWidth: "200px", maxHeight: "150px", borderRadius: "6px" }} />
-                        <button onClick={() => setNewsForm({...newsForm, featured_image: ""})} style={{ marginTop: "0.5rem", padding: "0.5rem", background: "var(--destructive)", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}>Remove</button>
+                      <div className="upload-preview">
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
+                          <div>
+                            <img src={newsForm.featured_image} alt="Featured" />
+                            <div className="upload-success">✅ Photo uploaded successfully!</div>
+                          </div>
+                          <button
+                            onClick={() => setNewsForm({...newsForm, featured_image: ""})}
+                            className="remove-btn"
+                          >
+                            ✕ Remove
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>
