@@ -1,10 +1,9 @@
 'use server';
 
-const API_URL = "https://api1.digitrixmedia.com/visanix/api";
-
 export async function loginAdmin(payload: { email: string; password: string }) {
   try {
-    const response = await fetch(`${API_URL}/admin-auth?action=login`, {
+    // Call same-origin route that proxies to PHP API
+    const response = await fetch('/api/admin-auth?action=login', {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -15,7 +14,7 @@ export async function loginAdmin(payload: { email: string; password: string }) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Login failed");
+      throw new Error(data.error || data.debug || "Login failed");
     }
 
     return { success: true, data };
