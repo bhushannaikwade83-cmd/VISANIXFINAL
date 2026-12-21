@@ -91,7 +91,7 @@
 
 .home-hero.visa-hero .hero-content{width:100%;margin:0;align-items:flex-start;padding-inline:clamp(20px,3vw,44px)}
 .home-hero.visa-hero{margin-top:0}
-.home-connect{padding:140px 0 0;background:var(--hero);color:var(--hero-foreground);text-align:center}
+.home-connect{padding:96px 0 0;background:var(--hero);color:var(--hero-foreground);text-align:center}
 .connect-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:45px;margin:30px 0 40px}
 .connect-grid>div{display:grid;justify-items:center;gap:10px}
 .connect-grid span{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem)}
