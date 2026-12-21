@@ -37,14 +37,13 @@ function AdminLogin() {
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
-      console.error("Login error:", err);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="site-shell" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
+    <div className="site-shell" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem", background: "var(--background)" }}>
       <div className="site-container" style={{ maxWidth: "500px", width: "100%" }}>
         <div style={{ textAlign: "center", marginBottom: "2rem" }}>
           <Lock size={48} style={{ margin: "0 auto 1rem", color: "var(--hero)" }} />
