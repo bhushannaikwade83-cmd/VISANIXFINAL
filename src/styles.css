@@ -389,3 +389,6 @@
 .cares-grid p{font-size:.88rem;line-height:1.65}
 @media(max-width:1000px){.cares-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cares-grid{grid-template-columns:1fr}}
+
+/* Home: "Discover our values" centred under the CARES cards */
+.home-cares .site-container > a{display:flex;width:max-content;margin-left:auto;margin-right:auto}
