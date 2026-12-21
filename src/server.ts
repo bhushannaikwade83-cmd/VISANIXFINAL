@@ -63,7 +63,7 @@ function addSecurityHeaders(response: Response, requestUrl: string): Response {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
     "font-src 'self' https://fonts.gstatic.com; " +
     "img-src 'self' data: https:; " +
-    "connect-src 'self' https://api1.digitrixmedia.com; " +
+    "connect-src 'self' https://api1.digitrixmedia.com https://api.web3forms.com; " +
     "frame-ancestors 'none'; " +
     "base-uri 'self'; " +
     "form-action 'self'"
