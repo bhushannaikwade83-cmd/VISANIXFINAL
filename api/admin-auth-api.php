@@ -1,8 +1,16 @@
 <?php
+// Admin Authentication API
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+
 require_once __DIR__ . '/config.php';
 
-$action = $_GET['action'] ?? null;
+$action = $_GET['action'] ?? 'login';
 $method = $_SERVER['REQUEST_METHOD'];
+
+function generateToken($email) {
+  return bin2hex(random_bytes(32));
+}
 
 try {
     $db = Database::getInstance()->getConnection();
@@ -37,7 +45,7 @@ try {
             sendResponse(['error' => 'Invalid email or password'], 401);
         }
 
-        $token = generateJWT(['id' => $user['id'], 'email' => $user['email'], 'username' => $user['username']]);
+        $token = generateToken($user['email']);
 
         $update_stmt = $db->prepare("UPDATE admin_users SET last_login = NOW() WHERE id = ?");
         $update_stmt->bind_param("i", $user['id']);
