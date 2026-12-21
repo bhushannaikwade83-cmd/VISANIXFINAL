@@ -21,7 +21,7 @@ function SideNav({ onNavigate }: { onNavigate: () => void }) {
   return <nav className="side-nav-list" aria-label="Main navigation">
     <p className="side-nav-title">Menu</p>
     {items.map(([to, label]) => <Link key={to} to={to} className="side-link" onClick={onNavigate}>{label}</Link>)}
-    <Link to="/contact" className="side-link side-contact" onClick={onNavigate}>Contact us</Link>
+    <Link to="/contact" className="side-link" onClick={onNavigate}>Contact us</Link>
   </nav>;
 }
 

@@ -88,8 +88,6 @@
 .side-sub{display:grid;margin:2px 0 6px 14px;border-left:1px solid color-mix(in oklab,var(--hero-foreground) 18%,transparent)}
 .side-sub a{padding:9px 14px;font-size:.7rem;letter-spacing:.06em;color:color-mix(in oklab,var(--hero-foreground) 82%,transparent)}
 .side-sub a:hover,.side-sub a[data-status=active]{color:var(--accent)}
-.side-contact{margin-top:14px;border:1px solid var(--primary);justify-content:center;color:var(--primary)}
-.side-contact:hover{background:var(--primary);color:var(--hero)}
 
 .home-hero.visa-hero .hero-content{width:100%;margin:0;align-items:flex-start;padding-inline:clamp(20px,3vw,44px)}
 .home-hero.visa-hero{margin-top:0}
