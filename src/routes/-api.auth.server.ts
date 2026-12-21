@@ -15,7 +15,7 @@ export async function loginAdmin(payload: { email: string; password: string }) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || data.debug || "Login failed");
+      throw new Error(data.error || "Login failed");
     }
 
     return { success: true, data };
