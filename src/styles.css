@@ -397,3 +397,4 @@
 @media(max-width:640px){.story-image{margin-bottom:0}}
 @media(max-width:640px){.dark-story{padding-bottom:24px}.metrics{padding-top:24px}}
 @media(max-width:640px){.metrics + .home-services{padding-top:56px}}
+@media(max-width:640px){.destination-band + .reviews-section{padding-top:56px}}
