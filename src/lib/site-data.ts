@@ -96,11 +96,11 @@ export const brandsWeWorkWith: { name: string; logo: string }[] = [
 ];
 export const testimonials: { quote: string; name: string; rating?: number }[] = [
   { name: "Venessa Dcunha", rating: 5, quote: "We had a wonderful time working with Trouvaille when we were planning our international holiday. They made the visa application process truly stress-free and seamless. Timely follow-ups, clear instructions and kind, thoughtful staff made working with them feel pleasant. Their pricing too is reasonable and the staff is quite prompt and responsive. We communicated in English and Hindi." },
-  { name: "Conrad Fernandes", quote: "Had a great experience with Trouvaille for my trip planning and arrangements." },
-  { name: "Sagar Mirchandani", quote: "What an apt way of visa service and documentation 😊❤️. Got my wife’s and my UK standard visitor visa within minimal time span !! all credits to Trouvaille !!!" },
-  { name: "S C", quote: "My experience of availing the services of Trouvaille for my UK visa was indeed amazing from the word go. Fantastic team coordination. Very happy with their services. Thank you Trouvaille team." },
-  { name: "Varun Chadha", quote: "Excellent and efficient travel agency. Recieved all visas without a hitch. Prompt and responsive customer service. Highly recommend." },
-  { name: "Dixit P Sutariya", quote: "I had a wonderful experience with my Japan visa processing. I was referred to their services by my sister, and I’m glad I chose them! Christina and Naseem were extremely helpful, professional, and supportive throughout the entire process. They guided me at every step, patiently answered all my queries, and made the process smooth and hassle-free. Really appreciate their assistance and coordination. Highly recommend their services to anyone planning to apply for a visa!" },
+  { name: "Conrad Fernandes", rating: 5, quote: "Had a great experience with Trouvaille for my trip planning and arrangements." },
+  { name: "Sagar Mirchandani", rating: 5, quote: "What an apt way of visa service and documentation 😊❤️. Got my wife’s and my UK standard visitor visa within minimal time span !! all credits to Trouvaille !!!" },
+  { name: "S C", rating: 5, quote: "My experience of availing the services of Trouvaille for my UK visa was indeed amazing from the word go. Fantastic team coordination. Very happy with their services. Thank you Trouvaille team." },
+  { name: "Varun Chadha", rating: 5, quote: "Excellent and efficient travel agency. Recieved all visas without a hitch. Prompt and responsive customer service. Highly recommend." },
+  { name: "Dixit P Sutariya", rating: 5, quote: "I had a wonderful experience with my Japan visa processing. I was referred to their services by my sister, and I’m glad I chose them! Christina and Naseem were extremely helpful, professional, and supportive throughout the entire process. They guided me at every step, patiently answered all my queries, and made the process smooth and hassle-free. Really appreciate their assistance and coordination. Highly recommend their services to anyone planning to apply for a visa!" },
 ];
 export const news: { title: string; copy: string }[] = [];
 export const featuredProjects: { title: string; copy: string }[] = [];

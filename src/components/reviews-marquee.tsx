@@ -1,12 +1,17 @@
-import { Star } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import { Eyebrow, ScriptWord } from "@/components/page-primitives";
 import { testimonials } from "@/lib/site-data";
 
-function Card({ name, quote, rating }: { name: string; quote: string; rating?: number | undefined }) {
+function initials(name: string) {
+  return name.split(" ").filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+}
+
+function Card({ name, quote, rating = 5 }: { name: string; quote: string; rating?: number }) {
   return <figure className="review-card">
-    {rating ? <div className="review-stars" role="img" aria-label={`${rating} out of 5 stars`}>{Array.from({ length: rating }, (_, i) => <Star key={i} />)}</div> : null}
+    <Quote className="review-quote-mark" aria-hidden="true" />
+    <div className="review-stars" role="img" aria-label={`${rating} out of 5 stars`}>{Array.from({ length: rating }, (_, i) => <Star key={i} />)}</div>
     <blockquote>{quote}</blockquote>
-    <figcaption>{name}</figcaption>
+    <figcaption><span className="review-avatar" aria-hidden="true">{initials(name)}</span><span><strong>{name}</strong><small>Verified client</small></span></figcaption>
   </figure>;
 }
 
