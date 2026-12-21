@@ -276,3 +276,11 @@
 @media(max-width:1000px){.region-list > article{flex-basis:100%}}
 .home-cares{padding-bottom:0}
 .home-cares + .cta-band{padding-top:72px}
+
+/* Values page: tighter spacing between mission/vision and "Our values" */
+.values-mission{padding-bottom:0}
+.values-mission + .cares-section{padding-top:72px}
+.values-cares{padding-bottom:0}
+.values-cares + .section{padding-top:72px}
+.values-commit{padding-bottom:0}
+.values-commit + .cta-band{padding-top:72px}
