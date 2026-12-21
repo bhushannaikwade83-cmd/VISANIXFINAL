@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import "@/lib/security";
 
@@ -13,6 +13,110 @@ function AdminDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeMenu, setActiveMenu] = useState("news");
   const username = sessionStorage.getItem("admin-username") || "Admin";
+
+  // News management state
+  const [newsList, setNewsList] = useState([]);
+  const [showNewsForm, setShowNewsForm] = useState(false);
+  const [editingNews, setEditingNews] = useState(null);
+  const [newsForm, setNewsForm] = useState({ title: "", content: "", excerpt: "", date_published: "", is_published: 1 });
+  const [loading, setLoading] = useState(false);
+
+  // Load news on component mount
+  useEffect(() => {
+    if (activeMenu === "news") {
+      loadNews();
+    }
+  }, [activeMenu]);
+
+  const loadNews = async () => {
+    setLoading(true);
+    try {
+      const token = sessionStorage.getItem("admin-token");
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/news-api.php?action=list&limit=100", {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await response.json();
+      if (data.success) {
+        setNewsList(data.data || []);
+      }
+    } catch (err) {
+      console.error("Error loading news:", err);
+    }
+    setLoading(false);
+  };
+
+  const handleSaveNews = async () => {
+    if (!newsForm.title.trim() || !newsForm.content.trim()) {
+      alert("Title and content are required");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const token = sessionStorage.getItem("admin-token");
+      const method = editingNews ? "PUT" : "POST";
+      const url = editingNews
+        ? `https://api1.digitrixmedia.com/visanix/api/news-api.php?action=update&id=${editingNews.id}`
+        : "https://api1.digitrixmedia.com/visanix/api/news-api.php?action=create";
+
+      const response = await fetch(url, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(newsForm)
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setShowNewsForm(false);
+        setEditingNews(null);
+        setNewsForm({ title: "", content: "", excerpt: "", date_published: "", is_published: 1 });
+        loadNews();
+      } else {
+        alert("Error: " + (data.error || "Failed to save news"));
+      }
+    } catch (err) {
+      alert("Error saving news: " + err.message);
+    }
+    setLoading(false);
+  };
+
+  const handleDeleteNews = async (id) => {
+    if (!confirm("Delete this news?")) return;
+
+    setLoading(true);
+    try {
+      const token = sessionStorage.getItem("admin-token");
+      const response = await fetch(`https://api1.digitrixmedia.com/visanix/api/news-api.php?action=delete&id=${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        loadNews();
+      } else {
+        alert("Error: " + (data.error || "Failed to delete news"));
+      }
+    } catch (err) {
+      alert("Error deleting news: " + err.message);
+    }
+    setLoading(false);
+  };
+
+  const handleEditNews = (news) => {
+    setEditingNews(news);
+    setNewsForm({
+      title: news.title,
+      content: news.content,
+      excerpt: news.excerpt,
+      date_published: news.date_published,
+      is_published: news.is_published
+    });
+    setShowNewsForm(true);
+  };
 
   const handleLogout = () => {
     sessionStorage.removeItem("admin-token");
@@ -33,10 +137,56 @@ function AdminDashboard() {
       case "news":
         return (
           <div style={{ padding: "2rem" }}>
-            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>News</h2>
-            <p style={{ color: "var(--muted-foreground)", marginBottom: "2rem" }}>Manage and publish news updates</p>
-            <div style={{ background: "var(--muted)", padding: "2rem", borderRadius: "8px", textAlign: "center", color: "var(--muted-foreground)" }}>
-              <p>Coming soon...</p>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem" }}>
+              <div>
+                <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "0.5rem" }}>News</h2>
+                <p style={{ color: "var(--muted-foreground)" }}>Manage and publish news updates</p>
+              </div>
+              <Button onClick={() => { setShowNewsForm(true); setEditingNews(null); setNewsForm({ title: "", content: "", excerpt: "", date_published: "", is_published: 1 }); }} variant="hero" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <Plus size={18} /> Add News
+              </Button>
+            </div>
+
+            {showNewsForm && (
+              <div style={{ background: "var(--muted)", padding: "2rem", borderRadius: "8px", marginBottom: "2rem" }}>
+                <h3 style={{ marginBottom: "1rem", fontWeight: "600" }}>{editingNews ? "Edit News" : "Add New News"}</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                  <input type="text" placeholder="News Title *" value={newsForm.title} onChange={(e) => setNewsForm({...newsForm, title: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                  <input type="date" value={newsForm.date_published} onChange={(e) => setNewsForm({...newsForm, date_published: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                  <textarea placeholder="News Content *" rows={6} value={newsForm.content} onChange={(e) => setNewsForm({...newsForm, content: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                  <textarea placeholder="Short Excerpt (optional)" rows={3} value={newsForm.excerpt} onChange={(e) => setNewsForm({...newsForm, excerpt: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                  <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                    <input type="checkbox" checked={newsForm.is_published} onChange={(e) => setNewsForm({...newsForm, is_published: e.target.checked ? 1 : 0})} />
+                    <span>Publish</span>
+                  </label>
+                  <div style={{ display: "flex", gap: "1rem" }}>
+                    <Button onClick={handleSaveNews} variant="hero" disabled={loading}>{loading ? "Saving..." : "Save"}</Button>
+                    <Button onClick={() => { setShowNewsForm(false); setEditingNews(null); }} variant="outline">Cancel</Button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {loading && !showNewsForm && <p style={{ textAlign: "center", color: "var(--muted-foreground)" }}>Loading...</p>}
+
+            <div style={{ display: "grid", gap: "1rem" }}>
+              {newsList.map((news) => (
+                <div key={news.id} style={{ background: "var(--muted)", padding: "1.5rem", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "start" }}>
+                  <div style={{ flex: 1 }}>
+                    <h4 style={{ fontWeight: "600", marginBottom: "0.5rem" }}>{news.title}</h4>
+                    <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", marginBottom: "0.5rem" }}>{news.date_published}</p>
+                    <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)" }}>{news.excerpt ? news.excerpt.substring(0, 100) + "..." : "No excerpt"}</p>
+                  </div>
+                  <div style={{ display: "flex", gap: "0.5rem" }}>
+                    <button onClick={() => handleEditNews(news)} style={{ padding: "0.5rem", background: "transparent", border: "none", cursor: "pointer", color: "var(--hero)" }}>
+                      <Edit2 size={18} />
+                    </button>
+                    <button onClick={() => handleDeleteNews(news.id)} style={{ padding: "0.5rem", background: "transparent", border: "none", cursor: "pointer", color: "var(--destructive)" }}>
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         );
