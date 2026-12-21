@@ -218,3 +218,19 @@
 .footer-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in oklab,var(--primary) 55%,transparent);color:var(--primary);transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease),transform var(--motion-fast) var(--motion-ease)}
 .footer-social a:hover{background:var(--primary);color:var(--hero);transform:translateY(-2px)}
 .footer-social svg{width:18px;height:18px}
+
+/* Home: tighter spacing between the services list and "Why choose us" */
+.home-services{padding-bottom:0}
+.home-why{padding-top:72px}
+
+/* Home: tighter spacing between reviews and "Brands we work with" */
+.reviews-section{padding-bottom:0}
+.clients-section{padding-top:72px}
+.clients-section{padding-bottom:0}
+.home-cares{padding-top:72px}
+
+/* Contact page: Trouvaille social links */
+.contact-social{margin-top:28px}
+.contact-social>span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:8px}
+.contact-social .footer-social{margin-top:0}
+.contact-detail small{font-size:.72rem;color:var(--muted-foreground)}
