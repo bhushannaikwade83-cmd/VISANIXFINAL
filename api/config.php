@@ -31,7 +31,7 @@ ini_set('error_log', dirname(__DIR__) . '/error.log');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
-    exit(json_encode(['status' => 'ok']));
+    exit;
 }
 
 class Database {
