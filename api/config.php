@@ -12,29 +12,16 @@ define('UPLOAD_DIR', dirname(__DIR__) . '/uploads/');
 define('UPLOAD_URL', 'https://api1.digitrixmedia.com/visanix/uploads/');
 define('JWT_SECRET', $env['JWT_SECRET'] ?? getenv('JWT_SECRET') ?: 'your-secret-key-change-this-in-production');
 
-// Security headers - allow localhost for dev, production domain for live
-$allowed_origins = ['https://www.visanix.in', 'http://localhost:5175', 'http://127.0.0.1:5175'];
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($origin, $allowed_origins)) {
-    header("Access-Control-Allow-Origin: $origin");
-}
+// CORS Headers - Allow all origins
+header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, Accept');
 header('Access-Control-Allow-Credentials: true');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
-header('X-Content-Type-Options: nosniff');
-header('X-Frame-Options: DENY');
-header('X-XSS-Protection: 1; mode=block');
-header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
-
-// Enforce HTTPS (except localhost for dev)
-if (strpos($_SERVER['HTTP_HOST'], 'localhost') === false && strpos($_SERVER['HTTP_HOST'], '127.0.0.1') === false) {
-    if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {
-        http_response_code(403);
-        die(json_encode(['error' => 'HTTPS required']));
-    }
-}
+header('Pragma: no-cache');
+header('Expires: 0');
+header('Access-Control-Max-Age: 86400');
 
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
