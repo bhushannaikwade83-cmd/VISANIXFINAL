@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { loginServerFn } from "./api.auth";
+import { loginServerFn } from "./api.auth.server";
 
 export const Route = createFileRoute("/admin")({
   component: AdminLogin,
