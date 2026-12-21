@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin")({
 function AdminLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("admin@visanix.in");
-  const [password, setPassword] = useState("admin");
+  const [password, setPassword] = useState("admin@123");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -27,7 +27,11 @@ function AdminLogin() {
         localStorage.setItem("admin-token", result.data.token);
         localStorage.setItem("admin-email", result.data.email);
         localStorage.setItem("admin-username", result.data.username);
-        navigate({ to: "/admin/dashboard" });
+        setError(""); // Clear any errors
+        alert("Login successful! Welcome " + result.data.username);
+        // TODO: Create /admin/dashboard page and uncomment below
+        // navigate({ to: "/admin/dashboard" });
+        navigate({ to: "/" });
       } else {
         setError("Login failed. Please try again.");
       }

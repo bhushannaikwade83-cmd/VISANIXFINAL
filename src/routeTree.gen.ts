@@ -23,6 +23,7 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as TrouvailleRouteImport } from './routes/trouvaille'
 import { Route as ValuesRouteImport } from './routes/values'
 import { Route as VisanixRouteImport } from './routes/visanix'
+import { Route as ApiAdminAuthRouteImport } from './routes/api/admin-auth'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +95,11 @@ const VisanixRoute = VisanixRouteImport.update({
   path: '/visanix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
+  id: '/api/admin-auth',
+  path: '/api/admin-auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
+  '/api/admin-auth': typeof ApiAdminAuthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
+  '/api/admin-auth': typeof ApiAdminAuthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
+  '/api/admin-auth': typeof ApiAdminAuthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
+    | '/api/admin-auth'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
+    | '/api/admin-auth'
   id:
     | '__root__'
     | '/'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
+    | '/api/admin-auth'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   TrouvailleRoute: typeof TrouvailleRoute
   ValuesRoute: typeof ValuesRoute
   VisanixRoute: typeof VisanixRoute
+  ApiAdminAuthRoute: typeof ApiAdminAuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -312,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisanixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin-auth': {
+      id: '/api/admin-auth'
+      path: '/api/admin-auth'
+      fullPath: '/api/admin-auth'
+      preLoaderRoute: typeof ApiAdminAuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrouvailleRoute: TrouvailleRoute,
   ValuesRoute: ValuesRoute,
   VisanixRoute: VisanixRoute,
+  ApiAdminAuthRoute: ApiAdminAuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
