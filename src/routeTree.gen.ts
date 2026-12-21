@@ -24,6 +24,7 @@ import { Route as TrouvailleRouteImport } from './routes/trouvaille'
 import { Route as ValuesRouteImport } from './routes/values'
 import { Route as VisanixRouteImport } from './routes/visanix'
 import { Route as ApiAdminAuthRouteImport } from './routes/api/admin-auth'
+import { Route as ApiSendEnquiryRouteImport } from './routes/api/send-enquiry'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,11 @@ const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
   path: '/api/admin-auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSendEnquiryRoute = ApiSendEnquiryRouteImport.update({
+  id: '/api/send-enquiry',
+  path: '/api/send-enquiry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
+  '/api/send-enquiry': typeof ApiSendEnquiryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
+  '/api/send-enquiry': typeof ApiSendEnquiryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
+  '/api/send-enquiry': typeof ApiSendEnquiryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/values'
     | '/visanix'
     | '/api/admin-auth'
+    | '/api/send-enquiry'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/values'
     | '/visanix'
     | '/api/admin-auth'
+    | '/api/send-enquiry'
   id:
     | '__root__'
     | '/'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/values'
     | '/visanix'
     | '/api/admin-auth'
+    | '/api/send-enquiry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -223,6 +235,7 @@ export interface RootRouteChildren {
   ValuesRoute: typeof ValuesRoute
   VisanixRoute: typeof VisanixRoute
   ApiAdminAuthRoute: typeof ApiAdminAuthRoute
+  ApiSendEnquiryRoute: typeof ApiSendEnquiryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -332,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/send-enquiry': {
+      id: '/api/send-enquiry'
+      path: '/api/send-enquiry'
+      fullPath: '/api/send-enquiry'
+      preLoaderRoute: typeof ApiSendEnquiryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -351,6 +371,7 @@ const rootRouteChildren: RootRouteChildren = {
   ValuesRoute: ValuesRoute,
   VisanixRoute: VisanixRoute,
   ApiAdminAuthRoute: ApiAdminAuthRoute,
+  ApiSendEnquiryRoute: ApiSendEnquiryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
