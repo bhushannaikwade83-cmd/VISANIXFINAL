@@ -30,6 +30,7 @@ import { Route as TrouvailleRouteImport } from './routes/trouvaille'
 import { Route as ValuesRouteImport } from './routes/values'
 import { Route as VisaServicesRouteImport } from './routes/visa-services'
 import { Route as VisanixRouteImport } from './routes/visanix'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -136,6 +137,11 @@ const VisanixRoute = VisanixRouteImport.update({
   path: '/visanix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => NewsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -150,7 +156,7 @@ export interface FileRoutesByFullPath {
   '/home': typeof HomeRoute
   '/meet-and-assist': typeof MeetAndAssistRoute
   '/mice': typeof MiceRoute
-  '/news': typeof NewsRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
   '/passport-services': typeof PassportServicesRoute
   '/team': typeof TeamRoute
@@ -159,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/values': typeof ValuesRoute
   '/visa-services': typeof VisaServicesRoute
   '/visanix': typeof VisanixRoute
+  '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -173,7 +180,7 @@ export interface FileRoutesByTo {
   '/home': typeof HomeRoute
   '/meet-and-assist': typeof MeetAndAssistRoute
   '/mice': typeof MiceRoute
-  '/news': typeof NewsRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
   '/passport-services': typeof PassportServicesRoute
   '/team': typeof TeamRoute
@@ -182,6 +189,7 @@ export interface FileRoutesByTo {
   '/values': typeof ValuesRoute
   '/visa-services': typeof VisaServicesRoute
   '/visanix': typeof VisanixRoute
+  '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -197,7 +205,7 @@ export interface FileRoutesById {
   '/home': typeof HomeRoute
   '/meet-and-assist': typeof MeetAndAssistRoute
   '/mice': typeof MiceRoute
-  '/news': typeof NewsRoute
+  '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
   '/passport-services': typeof PassportServicesRoute
   '/team': typeof TeamRoute
@@ -206,6 +214,7 @@ export interface FileRoutesById {
   '/values': typeof ValuesRoute
   '/visa-services': typeof VisaServicesRoute
   '/visanix': typeof VisanixRoute
+  '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -231,6 +240,7 @@ export interface FileRouteTypes {
     | '/values'
     | '/visa-services'
     | '/visanix'
+    | '/news/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/values'
     | '/visa-services'
     | '/visanix'
+    | '/news/$slug'
   id:
     | '__root__'
     | '/'
@@ -277,6 +288,7 @@ export interface FileRouteTypes {
     | '/values'
     | '/visa-services'
     | '/visanix'
+    | '/news/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -292,7 +304,7 @@ export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute
   MeetAndAssistRoute: typeof MeetAndAssistRoute
   MiceRoute: typeof MiceRoute
-  NewsRoute: typeof NewsRoute
+  NewsRoute: typeof NewsRouteWithChildren
   PartnersRoute: typeof PartnersRoute
   PassportServicesRoute: typeof PassportServicesRoute
   TeamRoute: typeof TeamRoute
@@ -452,8 +464,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisanixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof NewsRoute
+    }
   }
 }
+
+interface NewsRouteChildren {
+  NewsSlugRoute: typeof NewsSlugRoute
+}
+
+const NewsRouteChildren: NewsRouteChildren = {
+  NewsSlugRoute: NewsSlugRoute,
+}
+
+const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -468,7 +497,7 @@ const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
   MeetAndAssistRoute: MeetAndAssistRoute,
   MiceRoute: MiceRoute,
-  NewsRoute: NewsRoute,
+  NewsRoute: NewsRouteWithChildren,
   PartnersRoute: PartnersRoute,
   PassportServicesRoute: PassportServicesRoute,
   TeamRoute: TeamRoute,
