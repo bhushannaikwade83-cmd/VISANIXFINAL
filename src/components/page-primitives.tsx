@@ -15,6 +15,6 @@ export function ServiceDetail({eyebrow,title,accent,copy,image,children,ctaTitle
  const cta={...(ctaTitle?{title:ctaTitle}:{}),...(ctaCopy?{copy:ctaCopy}:{})};
  return <><PageHero eyebrow={eyebrow} title={title} copy={copy} {...(accent?{accent}:{})} {...(image?{image}:{})}/>{children}<CTA {...cta}/></>;
 }
-export function BulletList({items}:{items:string[]}) { return <ul className="check-list">{items.map(x=><li key={x}><CheckCircle2 />{x}</li>)}</ul>; }
+export function BulletList({items}:{items:string[]}) { return <ul className="check-list">{items.map((x,i)=><li key={x} style={{"--i":i} as React.CSSProperties}><CheckCircle2 />{x}</li>)}</ul>; }
 export function Meta({title,description}:{title:string,description:string}) { return null; }
 export const headMeta = (title:string, description:string) => ({meta:[{title:`${title} — VisaNix`},{name:"description",content:description},{property:"og:title",content:`${title} — VisaNix`},{property:"og:description",content:description},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}]});
