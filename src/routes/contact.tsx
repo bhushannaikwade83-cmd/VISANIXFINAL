@@ -37,8 +37,23 @@ function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setError("");
+
+    // Validate required fields
+    if (!formData.name.trim() || !formData.email.trim() || !formData.mobile.trim() ||
+        !formData.destination.trim() || !formData.purpose.trim() || !formData.date.trim()) {
+      setError("Please fill in all required fields");
+      return;
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -84,14 +99,19 @@ function Contact() {
 
   return (
     <>
-      <PageHero
-        compact
-        eyebrow="Let's make your visa journey easier"
-        title="Your destination. Our"
-        accent="guidance."
-        copy="Have a destination in mind? Tell us where you're going, why you're travelling and when you plan to travel. Our team will help you understand the next steps."
-        image={hero}
-      />
+      <section style={{ padding: "100px 0 60px", background: "var(--hero)", color: "var(--hero-foreground)" }}>
+        <div className="site-container">
+          <p style={{ textTransform: "uppercase", letterSpacing: ".18em", fontSize: ".68rem", fontWeight: "600", color: "var(--primary)", marginBottom: "10px" }}>
+            Let's make your visa journey easier
+          </p>
+          <h1 style={{ fontSize: "2.5rem", marginBottom: "15px", fontFamily: "var(--font-display)", fontWeight: "400" }}>
+            Your destination. <span style={{ color: "var(--primary)" }}>Our guidance.</span>
+          </h1>
+          <p style={{ maxWidth: "560px", color: "color-mix(in oklab,var(--hero-foreground) 80%,transparent)", fontSize: "1rem", lineHeight: "1.6" }}>
+            Have a destination in mind? Tell us where you're going, why you're travelling and when you plan to travel. Our team will help you understand the next steps.
+          </p>
+        </div>
+      </section>
       <section className="section">
         <div className="site-container contact-grid">
           <aside>
@@ -158,7 +178,7 @@ function Contact() {
           </Button>
         </div>
       ) : (
-        <form className="enquiry-form" onSubmit={handleSubmit}>
+        <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
           {error && (
             <div
               className="form-wide"
@@ -178,7 +198,7 @@ function Contact() {
           )}
 
           <div>
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">Name *</Label>
             <Input
               id="name"
               value={formData.name}
