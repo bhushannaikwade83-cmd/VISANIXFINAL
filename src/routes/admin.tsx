@@ -210,7 +210,16 @@ function AdminDashboard() {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }} className="admin-panel">
+      <style>{`
+        .admin-panel {
+          background-image: none !important;
+        }
+        .admin-panel::before,
+        .admin-panel::after {
+          display: none !important;
+        }
+      `}</style>
       {/* Sidebar */}
       <div
         style={{
