@@ -252,3 +252,9 @@
 @keyframes partner-bullet-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 @keyframes partner-icon-in { from { opacity: 0; transform: scale(.3) rotate(-90deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .partners-page .check-list li, .partners-page .check-list li svg { animation: none !important; } }
+
+/* Partners page: tighter spacing between the two columns and "All services under one roof" */
+.partners-page{padding-bottom:0}
+.partners-roof{padding-top:72px}
+.partners-roof{padding-bottom:0}
+.partners-roof + .cta-band{padding-top:72px}
