@@ -20,6 +20,12 @@ header('Access-Control-Allow-Credentials: true');
 header('Content-Type: application/json');
 header('Access-Control-Max-Age: 86400');
 
+// Handle preflight (OPTIONS) requests
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit(json_encode(['status' => 'ok']));
+}
+
 // Disable caching for API responses
 header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
 header('Pragma: no-cache');
