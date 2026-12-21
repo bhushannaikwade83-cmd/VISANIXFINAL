@@ -258,3 +258,9 @@
 .partners-roof{padding-top:72px}
 .partners-roof{padding-bottom:0}
 .partners-roof + .cta-band{padding-top:72px}
+
+/* Contact page: VisaNix logo beside the website link */
+.contact-site{display:flex;align-items:center;gap:14px;margin-top:6px;transition:opacity var(--motion-fast) var(--motion-ease)}
+.contact-site:hover{opacity:.85}
+.contact-site img{width:150px;height:auto;flex:none}
+.contact-site span{font-size:.95rem;color:var(--hero);text-decoration:underline;text-underline-offset:4px}
