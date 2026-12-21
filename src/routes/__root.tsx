@@ -133,8 +133,13 @@ function RootComponent() {
   useEffect(() => {
     let active = true;
     const openEntrance = async () => {
-      if (router.state.location.pathname !== "/") {
-        await router.navigate({ to: "/", replace: true });
+      let entered = false;
+      try { entered = window.sessionStorage.getItem("visanix-entered") === "1"; } catch { /* storage unavailable: treat as first visit */ }
+      if (!entered) {
+        try { window.sessionStorage.setItem("visanix-entered", "1"); } catch { /* ignored */ }
+        if (router.state.location.pathname !== "/") {
+          await router.navigate({ to: "/", replace: true });
+        }
       }
       window.scrollTo({ top: 0, behavior: "instant" });
       if (active) setEntranceReady(true);
