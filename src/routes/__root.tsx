@@ -126,8 +126,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  const [entranceReady, setEntranceReady] = useState(false);
+  const [mode, setMode] = useState<"pending" | "journey" | "page">("pending");
   const isJourney = useRouterState({ select: state => state.location.pathname === "/" });
+  const showJourney = mode === "journey" || (mode === "page" && isJourney);
   const { pathname, hash } = useRouterState({ select: state => ({ pathname: state.location.pathname, hash: state.location.hash }) });
 
   useEffect(() => {
@@ -142,14 +143,14 @@ function RootComponent() {
         }
       }
       window.scrollTo({ top: 0, behavior: "instant" });
-      if (active) setEntranceReady(true);
+      if (active) setMode(entered ? "page" : "journey");
     };
     void openEntrance();
     return () => { active = false; };
   }, [router]);
 
   useEffect(() => {
-    if (!hash || !entranceReady) return;
+    if (!hash || mode === "pending") return;
     let tries = 0;
     const timer = window.setInterval(() => {
       const target = document.getElementById(hash);
@@ -158,14 +159,14 @@ function RootComponent() {
       else if (tries > 20) window.clearInterval(timer);
     }, 120);
     return () => window.clearInterval(timer);
-  }, [pathname, hash, entranceReady]);
+  }, [pathname, hash, mode]);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className={!entranceReady || isJourney ? "site-shell is-journey" : "site-shell"}>
+      <div className={mode === "pending" || showJourney ? "site-shell is-journey" : "site-shell"}>
         <Header />
         <MotionLayer />
-        <main>{!entranceReady || isJourney ? <ScrollJourney /> : <Outlet />}</main>
+        <main>{mode === "pending" ? null : showJourney ? <ScrollJourney /> : <Outlet />}</main>
         <Footer />
       </div>
     </QueryClientProvider>

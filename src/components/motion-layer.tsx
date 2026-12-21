@@ -1,5 +1,5 @@
 import { useLocation } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const revealSelector = [
   ".section-heading",
@@ -60,5 +60,13 @@ export function MotionLayer() {
     };
   }, [location.pathname]);
 
+  const [navigations, setNavigations] = useState(0);
+  const lastPath = useRef(location.pathname);
+  useEffect(() => {
+    if (lastPath.current === location.pathname) return;
+    lastPath.current = location.pathname;
+    setNavigations((count) => count + 1);
+  }, [location.pathname]);
+  if (navigations === 0) return null;
   return <div key={location.pathname} className="route-veil" aria-hidden="true" />;
 }
