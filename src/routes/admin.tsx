@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { Lock, Mail } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Lock, Mail, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { loginAdmin } from "./-api.auth.server";
 import "@/lib/security";
@@ -15,6 +15,8 @@ function AdminLogin() {
   const [password, setPassword] = useState("admin@123");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [username, setUsername] = useState("");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,8 +31,12 @@ function AdminLogin() {
         sessionStorage.setItem("admin-email", result.data.email);
         sessionStorage.setItem("admin-username", result.data.username);
         setError("");
-        alert("Login successful! Welcome " + result.data.username);
-        navigate({ to: "/admin/dashboard" });
+        setUsername(result.data.username);
+        setSuccess(true);
+        // Redirect after 2 seconds
+        setTimeout(() => {
+          navigate({ to: "/admin/dashboard" });
+        }, 2000);
       } else {
         setError("Login failed. Please try again.");
       }
@@ -40,6 +46,28 @@ function AdminLogin() {
       setLoading(false);
     }
   };
+
+  // Show success page instead of form
+  if (success) {
+    return (
+      <div className="site-shell" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem", background: "var(--background)" }}>
+        <div className="site-container" style={{ maxWidth: "500px", width: "100%", textAlign: "center" }}>
+          <CheckCircle size={64} style={{ margin: "0 auto 1.5rem", color: "var(--primary)" }} />
+          <h1 style={{ fontSize: "1.75rem", marginBottom: "0.5rem", fontWeight: "600", color: "var(--primary)" }}>Login Successful! ✓</h1>
+          <p style={{ color: "var(--muted-foreground)", fontSize: "1rem", marginBottom: "2rem" }}>Welcome, {username}</p>
+          <p style={{ color: "var(--muted-foreground)", fontSize: "0.9rem" }}>Redirecting to dashboard...</p>
+          <div style={{ marginTop: "2rem", display: "flex", justifyContent: "center" }}>
+            <div style={{ width: "40px", height: "40px", border: "3px solid var(--primary)", borderTop: "3px solid transparent", borderRadius: "50%", animation: "spin 1s linear infinite" }} />
+          </div>
+          <style>{`
+            @keyframes spin {
+              to { transform: rotate(360deg); }
+            }
+          `}</style>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="site-shell" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem", background: "var(--background)" }}>
