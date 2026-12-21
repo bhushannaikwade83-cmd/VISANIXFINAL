@@ -32,15 +32,29 @@ function AdminDashboard() {
   const loadNews = async () => {
     setLoading(true);
     try {
-      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/news-api.php?action=list&limit=100");
-      const data = await response.json();
+      console.log("🔄 Loading news...");
+      const url = "https://api1.digitrixmedia.com/visanix/api/news-api.php?action=list&limit=100";
+      console.log("📍 API URL:", url);
+
+      const response = await fetch(url);
+      console.log("📡 Response Status:", response.status);
+      console.log("📡 Response Headers:", response.headers);
+
+      const text = await response.text();
+      console.log("📝 Raw Response:", text);
+
+      const data = JSON.parse(text);
+      console.log("✅ Parsed JSON:", data);
+
       if (data.success) {
+        console.log("🎉 News loaded successfully:", data.data?.length || 0, "items");
         setNewsList(data.data || []);
       } else {
-        console.error("Error loading news:", data.error);
+        console.error("❌ API Error:", data.error);
       }
     } catch (err) {
-      console.error("Error loading news:", err);
+      console.error("❌ Exception:", err);
+      console.error("❌ Stack:", err.stack);
     }
     setLoading(false);
   };
@@ -54,10 +68,17 @@ function AdminDashboard() {
     setLoading(true);
     try {
       const token = sessionStorage.getItem("admin-token");
+      console.log("🔑 Token:", token ? "✅ Present (" + token.substring(0, 20) + "...)" : "❌ Missing");
+
       const method = editingNews ? "PUT" : "POST";
       const url = editingNews
         ? `https://api1.digitrixmedia.com/visanix/api/news-api.php?action=update&id=${editingNews.id}`
         : "https://api1.digitrixmedia.com/visanix/api/news-api.php?action=create";
+
+      console.log("🔄 Saving news...");
+      console.log("📍 Method:", method);
+      console.log("📍 URL:", url);
+      console.log("📝 Data:", newsForm);
 
       const response = await fetch(url, {
         method,
@@ -68,16 +89,27 @@ function AdminDashboard() {
         body: JSON.stringify(newsForm)
       });
 
-      const data = await response.json();
+      console.log("📡 Response Status:", response.status);
+
+      const text = await response.text();
+      console.log("📝 Raw Response:", text);
+
+      const data = JSON.parse(text);
+      console.log("✅ Parsed JSON:", data);
+
       if (data.success) {
+        console.log("🎉 News saved successfully!");
         setShowNewsForm(false);
         setEditingNews(null);
-        setNewsForm({ title: "", content: "", excerpt: "", date_published: "", is_published: 1 });
+        setNewsForm({ title: "", content: "", excerpt: "", date_published: "", featured_image: "", is_published: 1 });
         loadNews();
       } else {
+        console.error("❌ Save Error:", data.error);
         alert("Error: " + (data.error || "Failed to save news"));
       }
     } catch (err) {
+      console.error("❌ Exception:", err);
+      console.error("❌ Stack:", err.stack);
       alert("Error saving news: " + err.message);
     }
     setLoading(false);
@@ -89,18 +121,31 @@ function AdminDashboard() {
     setLoading(true);
     try {
       const token = sessionStorage.getItem("admin-token");
+      console.log("🗑️  Deleting news ID:", id);
+      console.log("🔑 Token:", token ? "✅ Present" : "❌ Missing");
+
       const response = await fetch(`https://api1.digitrixmedia.com/visanix/api/news-api.php?action=delete&id=${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` }
       });
 
-      const data = await response.json();
+      console.log("📡 Response Status:", response.status);
+
+      const text = await response.text();
+      console.log("📝 Raw Response:", text);
+
+      const data = JSON.parse(text);
+      console.log("✅ Parsed JSON:", data);
+
       if (data.success) {
+        console.log("🎉 News deleted successfully!");
         loadNews();
       } else {
+        console.error("❌ Delete Error:", data.error);
         alert("Error: " + (data.error || "Failed to delete news"));
       }
     } catch (err) {
+      console.error("❌ Exception:", err);
       alert("Error deleting news: " + err.message);
     }
     setLoading(false);
