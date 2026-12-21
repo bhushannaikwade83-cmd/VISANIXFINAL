@@ -88,12 +88,10 @@
 .side-sub{display:grid;margin:2px 0 6px 14px;border-left:1px solid color-mix(in oklab,var(--hero-foreground) 18%,transparent)}
 .side-sub a{padding:9px 14px;font-size:.7rem;letter-spacing:.06em;color:color-mix(in oklab,var(--hero-foreground) 82%,transparent)}
 .side-sub a:hover,.side-sub a[data-status=active]{color:var(--accent)}
-.side-contact{margin-top:14px;border:1px solid var(--primary);justify-content:center;color:var(--primary)}
-.side-contact:hover{background:var(--primary);color:var(--hero)}
 
 .home-hero.visa-hero .hero-content{width:100%;margin:0;align-items:flex-start;padding-inline:clamp(20px,3vw,44px)}
 .home-hero.visa-hero{margin-top:0}
-.home-connect{padding:140px 0 90px;background:var(--hero);color:var(--hero-foreground);text-align:center}
+.home-connect{padding:96px 0 0;background:var(--hero);color:var(--hero-foreground);text-align:center}
 .connect-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:45px;margin:30px 0 40px}
 .connect-grid>div{display:grid;justify-items:center;gap:10px}
 .connect-grid span{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem)}
@@ -149,6 +147,31 @@
 /* Same logo treatment on the video-page header and footer as the floating logo */
 .brand-link .brand-plate,.footer .brand-plate{padding:6px 12px;border-radius:10px;border:1px solid transparent;transition:background .35s ease,border-color .35s ease}
 .brand-link:hover .brand-plate,.brand-link:focus-visible .brand-plate,.footer .brand-plate:hover{background:var(--warm-ivory);border-color:var(--primary)}
+
+/* Admin panel login */
+.admin-login-container{min-height:100svh;display:flex;align-items:center;justify-content:center;background:var(--background);padding:20px}
+.admin-login-box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:60px 40px;box-shadow:0 20px 60px color-mix(in oklab,var(--hero) 20%,transparent)}
+.admin-login-header{text-align:center;margin-bottom:40px}
+.admin-lock-icon{width:48px;height:48px;color:var(--primary);margin:0 auto 20px;display:block}
+.admin-login-header h1{font-size:1.8rem;margin:0 0 8px}
+.admin-login-header p{margin:0;color:var(--muted-foreground);font-size:.9rem}
+.admin-login-form{display:grid;gap:22px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--hero)}
+.form-group label svg{color:var(--primary)}
+.form-input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:1rem;transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease}
+.form-input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 20%,transparent)}
+.form-input::placeholder{color:var(--muted-foreground)}
+.form-error{padding:12px;background:color-mix(in oklab,oklch(.58 .21 27) 15%,transparent);border:1px solid color-mix(in oklab,oklch(.58 .21 27) 50%,transparent);border-radius:var(--radius-md);color:var(--destructive);font-size:.85rem}
+.admin-login-btn{width:100%;margin-top:12px}
+.admin-login-footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--border);text-align:center}
+.admin-login-footer p{margin:0;font-size:.75rem;color:var(--muted-foreground)}
+@media(max-width:640px){
+  .admin-login-container{padding:12px}
+  .admin-login-box{padding:40px 24px}
+  .admin-login-header h1{font-size:1.5rem}
+  .admin-login-btn{padding:11px 16px}
+}
 .brand-link:hover .brand-venture,.brand-link:focus-visible .brand-venture,.footer .brand-plate:hover .brand-venture{color:var(--hero)}
 .footer .brand-plate:hover .brand-imgs .brand-logo:not(.is-color){opacity:0}.footer .brand-plate:hover .brand-imgs .is-color{opacity:1}
 
@@ -165,3 +188,241 @@
  .page-hero h1{font-size:clamp(2.1rem,10.5vw,3.2rem)}
  main h1,main h2{overflow-wrap:break-word}
 }
+
+.footer address{font-style:normal;font-size:.85rem;line-height:1.7;color:color-mix(in oklab,var(--hero-foreground) 70%,transparent)}
+.footer .footer-right .footer-sub{margin-top:22px}
+
+/* Single-page Visanix / Trouvaille sections */
+.page-anchors{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--hero) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in oklab,var(--primary) 40%,transparent)}
+.page-anchors .site-container{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;justify-content:center}
+.page-anchors a{flex:none;padding:8px 16px;border-radius:999px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-foreground);border:1px solid transparent;transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast)}
+.page-anchors a:hover{color:var(--hero);background:var(--primary)}
+.anchor-section{scroll-margin-top:64px}
+.section-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 20px 44px rgba(11,16,40,.18)}
+.did-you-know{max-width:820px;margin:0 auto 10px;text-align:center}
+@media(max-width:640px){.page-anchors .site-container{justify-content:flex-start}}
+
+/* Reviews running slide (native CSS motion, pauses on hover) */
+.reviews-section{overflow:hidden}
+.reviews-marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.reviews-track{display:flex;width:max-content;gap:20px;align-items:stretch;animation:reviews-run 70s linear infinite}
+.reviews-copy{display:contents}
+.reviews-marquee:hover .reviews-track,.reviews-marquee:focus-within .reviews-track{animation-play-state:paused}
+.review-card{margin:0;flex:none;width:min(360px,82vw);padding:26px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);border-top:3px solid var(--primary);box-shadow:0 10px 30px rgba(11,16,40,.07)}
+.review-stars{display:flex;gap:3px;margin-bottom:12px;color:var(--primary)}.review-stars svg{width:16px;height:16px;fill:currentColor}
+.review-card blockquote{margin:0 0 16px;font-size:.92rem;line-height:1.7;color:var(--foreground)}
+.review-card figcaption{font-family:var(--font-display);font-size:1.05rem;color:var(--hero)}
+@keyframes reviews-run{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 10px))}}
+@media(prefers-reduced-motion:reduce){.reviews-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.reviews-track{animation:none}.reviews-copy{display:none}}
+
+/* Brands we work with: running logo strip on Home */
+.clients-section{overflow:hidden;background:var(--warm-ivory)}
+.clients-marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.clients-track{display:flex;width:max-content;gap:18px;align-items:stretch;animation:clients-run 60s linear infinite}
+.clients-copy{display:contents}
+.clients-marquee:hover .clients-track,.clients-marquee:focus-within .clients-track{animation-play-state:paused}
+.client-tile{position:relative;flex:none;width:220px;height:136px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 16px 14px;background:#fff;border:1px solid color-mix(in oklab,var(--border) 70%,transparent);border-radius:12px;box-shadow:0 10px 28px rgba(11,16,40,.06);overflow:hidden;transition:transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) var(--motion-ease)}
+.client-tile::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),color-mix(in oklab,var(--primary) 40%,#fff))}
+.client-tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,16,40,.12)}
+.client-logo{display:flex;align-items:center;justify-content:center;width:100%;height:68px}
+.client-tile img{max-width:100%;max-height:68px;width:auto;height:auto;object-fit:contain}
+.client-tile figcaption{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);text-align:center;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes clients-run{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+@media(prefers-reduced-motion:reduce){.clients-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.clients-track{animation:none}.clients-copy{display:none}}
+.brand-grid .client-tile{width:auto;height:112px}
+
+/* Footer logo: full VisaNix logo on a light plate so the navy mark stays visible on the dark footer */
+.footer-logo-plate{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--warm-ivory);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.footer-logo-img{display:block;width:min(260px,70vw);height:auto}
+
+/* Footer: Trouvaille logo (keeps its own orange background) */
+.footer-trouvaille-link{display:inline-block;line-height:0;border-radius:4px;overflow:hidden;transition:opacity var(--motion-fast) var(--motion-ease)}
+.footer-trouvaille-link:hover{opacity:.88}
+.footer-trouvaille-img{display:block;width:min(220px,70vw);height:auto}
+
+/* Footer social links */
+.footer-social{display:flex;gap:12px;margin-top:14px}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in oklab,var(--primary) 55%,transparent);color:var(--primary);transition:background var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease),transform var(--motion-fast) var(--motion-ease)}
+.footer-social a:hover{background:var(--primary);color:var(--hero);transform:translateY(-2px)}
+.footer-social svg{width:18px;height:18px}
+
+/* Home: tighter spacing between the services list and "Why choose us" */
+.home-services{padding-bottom:0}
+.home-why{padding-top:72px}
+
+/* Home: tighter spacing between reviews and "Brands we work with" */
+
+.clients-section{padding-bottom:0}
+.home-cares{padding-top:72px}
+
+/* Contact page: Trouvaille social links */
+.contact-social{margin-top:28px}
+.contact-social>span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:8px}
+.contact-social .footer-social{margin-top:0}
+.contact-detail small{font-size:.72rem;color:var(--muted-foreground)}
+
+/* Two-column sections: highlighted words wrap inside their column instead of running into the next one */
+.two-copy .script-word{white-space:normal}
+
+/* Partners page: bullets and check icons reveal in sequence as they scroll into view (native scroll-linked animation) */
+@supports (animation-timeline: view()) {
+  .partners-page .check-list li {
+    animation: partner-bullet-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 3%) entry calc(var(--i, 0) * 3% + 35%);
+  }
+  .partners-page .check-list li svg {
+    animation: partner-icon-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 3% + 4%) entry calc(var(--i, 0) * 3% + 30%);
+  }
+}
+@keyframes partner-bullet-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes partner-icon-in { from { opacity: 0; transform: scale(.3) rotate(-90deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .partners-page .check-list li, .partners-page .check-list li svg { animation: none !important; } }
+
+/* Partners page: tighter spacing between the two columns and "All services under one roof" */
+.partners-page{padding-bottom:0}
+.partners-roof{padding-top:72px}
+
+
+
+/* Contact page: office hours */
+.office-hours strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.1rem;color:var(--hero);margin-bottom:4px}
+.office-hours p{margin:0}
+
+/* Compact page header (Contact) */
+.page-hero.compact{min-height:0;padding:120px 0 40px}
+.page-hero.compact h1{font-size:clamp(2.4rem,4.4vw,3.9rem);line-height:1.05;margin:10px 0 16px}
+.page-hero.compact p{font-size:.98rem;line-height:1.7}
+.page-hero.compact img{aspect-ratio:1.5;max-height:380px}
+@media(max-width:640px){.page-hero.compact{padding:100px 0 30px}.page-hero.compact h1{font-size:2.3rem}}
+
+/* Destinations: equal-size cards in rows of two; an odd last card is centred on its own row */
+.region-list{display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
+.region-list > article{flex:0 0 calc(50% - 15px)}
+@media(max-width:1000px){.region-list > article{flex-basis:100%}}
+
+
+
+/* Values page: tighter spacing between mission/vision and "Our values" */
+
+
+
+
+
+
+
+/* Values page: scroll-linked entrance animations (native; no effect where unsupported or under reduced motion) */
+@supports (animation-timeline: view()) {
+  .values-mission .two-copy > article:nth-child(1) { animation: values-from-left linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .values-mission .two-copy > article:nth-child(2) { animation: values-from-right linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  .values-cares .section-heading { animation: values-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  .values-cares .cares-grid > article { animation: values-rise linear both; animation-timeline: view(); animation-range: entry 8% entry 50%; }
+  .values-cares .cares-grid > article:nth-child(2) { animation-range: entry 14% entry 56%; }
+  .values-cares .cares-grid > article:nth-child(3) { animation-range: entry 20% entry 62%; }
+  .values-cares .cares-grid > article:nth-child(4) { animation-range: entry 26% entry 68%; }
+  .values-cares .cares-grid > article:nth-child(5) { animation-range: entry 32% entry 74%; }
+  .values-cares .cares-grid > article strong { animation: values-letter linear both; animation-timeline: view(); animation-range: entry 10% entry 55%; }
+  .values-commit .site-container > * { animation: values-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  .commitment-list li { animation: values-from-left linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+  .commitment-list li:nth-child(2) { animation-range: entry 16% entry 56%; }
+  .commitment-list li:nth-child(3) { animation-range: entry 22% entry 62%; }
+  .commitment-list li:nth-child(4) { animation-range: entry 28% entry 68%; }
+  .commitment-list li:nth-child(5) { animation-range: entry 34% entry 74%; }
+}
+@keyframes values-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes values-from-left { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+@keyframes values-from-right { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes values-letter { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .values-mission *, .values-cares *, .values-commit *, .commitment-list li { animation: none !important; } }
+
+/* Values page: hero and closing banner animations (scroll-linked; native; reduced-motion safe) */
+@supports (animation-timeline: view()) {
+  .values-hero .page-hero-grid > div > * { animation: values-rise linear both; animation-timeline: view(); animation-range: exit 0% exit 40%; }
+  .values-hero .page-hero-grid > img { animation: values-from-right linear both; animation-timeline: view(); animation-range: exit 0% exit 50%; }
+  .values-commit + .cta-band .site-container > * { animation: values-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+  .values-commit + .cta-band .site-container > :nth-child(2) { animation-range: entry 8% entry 58%; }
+  .values-commit + .cta-band .site-container > :nth-child(3) { animation-range: entry 14% entry 64%; }
+  .values-commit + .cta-band .site-container > :nth-child(4) { animation-range: entry 20% entry 70%; }
+}
+@media (prefers-reduced-motion: reduce) { .values-hero *, .values-commit + .cta-band * { animation: none !important; } }
+
+/* Values page: every text element rises in as it scrolls into view */
+@supports (animation-timeline: view()) {
+  :is(.values-hero, .values-mission, .values-cares, .values-commit, .values-commit + .cta-band) :is(h1, h2, h3, p, .eyebrow, li, strong, small) {
+    animation: values-text-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+@keyframes values-text-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.values-hero, .values-mission, .values-cares, .values-commit, .values-commit + .cta-band) :is(h1, h2, h3, p, .eyebrow, li, strong, small) { animation: none !important; } }
+
+/* CARES cards: each card wipes in from the bottom, its letter flips in, and a gold rule draws beneath it */
+@supports (animation-timeline: view()) {
+  .values-cares .cares-grid > article { animation: values-card-wipe linear both; animation-timeline: view(); animation-range: entry 6% entry 46%; }
+  .values-cares .cares-grid > article:nth-child(2) { animation-range: entry 12% entry 52%; }
+  .values-cares .cares-grid > article:nth-child(3) { animation-range: entry 18% entry 58%; }
+  .values-cares .cares-grid > article:nth-child(4) { animation-range: entry 24% entry 64%; }
+  .values-cares .cares-grid > article:nth-child(5) { animation-range: entry 30% entry 70%; }
+  .values-cares .cares-grid > article strong { animation: values-letter-flip linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+  .values-cares .cares-grid > article strong::after { content: ""; display: block; height: 2px; width: 46px; margin-top: 10px; background: var(--primary); transform-origin: left; animation: values-rule-draw linear both; animation-timeline: view(); animation-range: entry 16% entry 56%; }
+}
+@keyframes values-card-wipe { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(24px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes values-letter-flip { from { opacity: 0; transform: perspective(400px) rotateX(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes values-rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .values-cares .cares-grid > article, .values-cares .cares-grid > article strong, .values-cares .cares-grid > article strong::after { animation: none !important; } }
+
+/* Site-wide section rhythm: smaller vertical padding and no doubled padding where sections meet */
+.section{padding-top:72px;padding-bottom:72px}
+.dark-story,.dark-panel{padding:72px 0}
+.metrics{padding:72px 0 56px}
+.cares-section,.cta-band{padding:72px 0}
+.brand-bridge{padding:56px 0}
+.notice{padding:44px 0}
+.page-hero{padding-bottom:48px}
+.section + .section,.section + .cta-band,.section + .notice,.section + .dark-panel,.section + .dark-story,.section + .cares-section,.section + .metrics,.section + .brand-bridge,.section + .destination-band,.section + .scroll-journey,.dark-story + .section,.dark-story + .metrics,.metrics + .section,.cares-section + .cta-band,.cta-band + .footer,.page-hero + .section,.page-hero + .cta-band,.page-hero + .dark-panel,.page-hero + .notice,.page-hero + .brand-bridge,.page-hero + .metrics,.metrics + .cares-section,.destination-band + .section,.brand-bridge + .cta-band,.dark-panel + .section,.dark-panel + .notice,.notice + .section{padding-top:0}
+.section + .cta-band,.section + .notice{padding-top:0}
+
+/* Sections under the sticky section links on Visanix and Trouvaille */
+.anchor-section{padding-top:40px}
+.section{padding-top:64px;padding-bottom:56px}
+.reviews-section{padding-bottom:40px}
+
+/* Home reviews: clean white cards with a quote badge, stars and reviewer name */
+.review-card{width:min(380px,84vw);padding:30px 30px 26px;display:flex;flex-direction:column;background:#fff;border:1px solid color-mix(in oklab,var(--border) 70%,transparent);border-radius:14px;box-shadow:0 12px 32px rgba(11,16,40,.07)}
+.review-quote-icon{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklab,var(--primary) 16%,#fff);color:var(--primary);margin-bottom:18px}
+.review-quote-icon svg{width:22px;height:22px}
+.review-card blockquote{margin:0 0 18px;font-size:.95rem;line-height:1.75;color:var(--foreground)}
+.review-stars{display:flex;gap:3px;margin-bottom:18px;color:var(--primary)}
+.review-stars svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.review-card figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.review-avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--hero);color:var(--primary);font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.review-card figcaption strong{display:block;font-size:1rem;font-weight:600;color:var(--hero)}
+.review-card figcaption small{display:block;font-size:.8rem;color:var(--muted-foreground);margin-top:2px}
+.reviews-track{gap:24px;padding-block:8px}
+
+/* CARES values: five cards, each with a letter badge, gold top rule and lift on hover */
+.cares-grid{grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:40px}
+.cares-grid article{position:relative;padding:34px 24px 30px;background:#fff;border:1px solid color-mix(in oklab,var(--border) 70%,transparent);border-radius:14px;box-shadow:0 12px 30px rgba(11,16,40,.06);overflow:hidden;transition:transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) var(--motion-ease)}
+.cares-grid article::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),color-mix(in oklab,var(--primary) 35%,#fff))}
+.cares-grid article:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,16,40,.12)}
+.cares-grid strong{display:grid;place-items:center;width:58px;height:58px;margin-bottom:20px;border-radius:50%;background:var(--hero);color:var(--primary);font-size:1.7rem;line-height:1}
+.cares-grid strong::after{content:none}
+.cares-grid h3{font-size:1.1rem;color:var(--hero);margin-bottom:10px}
+.cares-grid p{font-size:.88rem;line-height:1.65}
+@media(max-width:1000px){.cares-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cares-grid{grid-template-columns:1fr}}
+
+/* Home: "Discover our values" centred under the CARES cards */
+.home-cares .site-container > a{display:flex;width:max-content;margin-left:auto;margin-right:auto}
+
+/* Phones: the story photo no longer overlaps the metrics below it */
+@media(max-width:640px){.story-image{margin-bottom:0}}
+@media(max-width:640px){.dark-story{padding-bottom:24px}.metrics{padding-top:24px}}
+@media(max-width:640px){.metrics + .home-services{padding-top:56px}}
+@media(max-width:640px){.destination-band + .reviews-section{padding-top:56px}}
+
+/* CARES letters: light gold badge instead of a black background */
+.cares-grid strong{background:color-mix(in oklab,var(--primary) 14%,#fff);color:var(--primary);border:1.5px solid var(--primary)}

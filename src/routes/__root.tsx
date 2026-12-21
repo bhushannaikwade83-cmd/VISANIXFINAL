@@ -126,28 +126,47 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  const [entranceReady, setEntranceReady] = useState(false);
+  const [mode, setMode] = useState<"pending" | "journey" | "page">("pending");
   const isJourney = useRouterState({ select: state => state.location.pathname === "/" });
+  const showJourney = mode === "journey" || (mode === "page" && isJourney);
+  const { pathname, hash } = useRouterState({ select: state => ({ pathname: state.location.pathname, hash: state.location.hash }) });
 
   useEffect(() => {
     let active = true;
     const openEntrance = async () => {
-      if (router.state.location.pathname !== "/") {
-        await router.navigate({ to: "/", replace: true });
+      let entered = false;
+      try { entered = window.sessionStorage.getItem("visanix-entered") === "1"; } catch { /* storage unavailable: treat as first visit */ }
+      if (!entered) {
+        try { window.sessionStorage.setItem("visanix-entered", "1"); } catch { /* ignored */ }
+        if (router.state.location.pathname !== "/") {
+          await router.navigate({ to: "/", replace: true });
+        }
       }
       window.scrollTo({ top: 0, behavior: "instant" });
-      if (active) setEntranceReady(true);
+      if (active) setMode(entered ? "page" : "journey");
     };
     void openEntrance();
     return () => { active = false; };
   }, [router]);
 
+  useEffect(() => {
+    if (!hash || mode === "pending") return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(hash);
+      tries += 1;
+      if (target) { target.scrollIntoView({ behavior: "instant", block: "start" }); window.clearInterval(timer); }
+      else if (tries > 20) window.clearInterval(timer);
+    }, 120);
+    return () => window.clearInterval(timer);
+  }, [pathname, hash, mode]);
+
   return (
     <QueryClientProvider client={queryClient}>
-      <div className={!entranceReady || isJourney ? "site-shell is-journey" : "site-shell"}>
+      <div className={mode === "pending" || showJourney ? "site-shell is-journey" : "site-shell"}>
         <Header />
         <MotionLayer />
-        <main>{!entranceReady || isJourney ? <ScrollJourney /> : <Outlet />}</main>
+        <main>{mode === "pending" ? null : showJourney ? <ScrollJourney /> : <Outlet />}</main>
         <Footer />
       </div>
     </QueryClientProvider>

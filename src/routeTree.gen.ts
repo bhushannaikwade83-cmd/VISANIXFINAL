@@ -11,25 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ApostilleAttestationRouteImport } from './routes/apostille-attestation'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeaturedProjectsRouteImport } from './routes/featured-projects'
-import { Route as FlightsAndStayRouteImport } from './routes/flights-and-stay'
-import { Route as HolidayPackagesRouteImport } from './routes/holiday-packages'
 import { Route as HomeRouteImport } from './routes/home'
-import { Route as MeetAndAssistRouteImport } from './routes/meet-and-assist'
-import { Route as MiceRouteImport } from './routes/mice'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PartnersRouteImport } from './routes/partners'
-import { Route as PassportServicesRouteImport } from './routes/passport-services'
 import { Route as TeamRouteImport } from './routes/team'
-import { Route as TravelInsuranceRouteImport } from './routes/travel-insurance'
 import { Route as TrouvailleRouteImport } from './routes/trouvaille'
 import { Route as ValuesRouteImport } from './routes/values'
-import { Route as VisaServicesRouteImport } from './routes/visa-services'
 import { Route as VisanixRouteImport } from './routes/visanix'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as ApiAdminAuthRouteImport } from './routes/api/admin-auth'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -42,9 +37,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApostilleAttestationRoute = ApostilleAttestationRouteImport.update({
-  id: '/apostille-attestation',
-  path: '/apostille-attestation',
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -67,29 +62,9 @@ const FeaturedProjectsRoute = FeaturedProjectsRouteImport.update({
   path: '/featured-projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FlightsAndStayRoute = FlightsAndStayRouteImport.update({
-  id: '/flights-and-stay',
-  path: '/flights-and-stay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HolidayPackagesRoute = HolidayPackagesRouteImport.update({
-  id: '/holiday-packages',
-  path: '/holiday-packages',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MeetAndAssistRoute = MeetAndAssistRouteImport.update({
-  id: '/meet-and-assist',
-  path: '/meet-and-assist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MiceRoute = MiceRouteImport.update({
-  id: '/mice',
-  path: '/mice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -102,19 +77,9 @@ const PartnersRoute = PartnersRouteImport.update({
   path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PassportServicesRoute = PassportServicesRouteImport.update({
-  id: '/passport-services',
-  path: '/passport-services',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TravelInsuranceRoute = TravelInsuranceRouteImport.update({
-  id: '/travel-insurance',
-  path: '/travel-insurance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrouvailleRoute = TrouvailleRouteImport.update({
@@ -127,14 +92,19 @@ const ValuesRoute = ValuesRouteImport.update({
   path: '/values',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VisaServicesRoute = VisaServicesRouteImport.update({
-  id: '/visa-services',
-  path: '/visa-services',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const VisanixRoute = VisanixRouteImport.update({
   id: '/visanix',
   path: '/visanix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ApiAdminAuthRoute = ApiAdminAuthRouteImport.update({
+  id: '/api/admin-auth',
+  path: '/api/admin-auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsSlugRoute = NewsSlugRouteImport.update({
@@ -146,74 +116,59 @@ const NewsSlugRoute = NewsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/apostille-attestation': typeof ApostilleAttestationRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/faq': typeof FaqRoute
   '/featured-projects': typeof FeaturedProjectsRoute
-  '/flights-and-stay': typeof FlightsAndStayRoute
-  '/holiday-packages': typeof HolidayPackagesRoute
   '/home': typeof HomeRoute
-  '/meet-and-assist': typeof MeetAndAssistRoute
-  '/mice': typeof MiceRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/passport-services': typeof PassportServicesRoute
   '/team': typeof TeamRoute
-  '/travel-insurance': typeof TravelInsuranceRoute
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
-  '/visa-services': typeof VisaServicesRoute
   '/visanix': typeof VisanixRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/api/admin-auth': typeof ApiAdminAuthRoute
   '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/apostille-attestation': typeof ApostilleAttestationRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/faq': typeof FaqRoute
   '/featured-projects': typeof FeaturedProjectsRoute
-  '/flights-and-stay': typeof FlightsAndStayRoute
-  '/holiday-packages': typeof HolidayPackagesRoute
   '/home': typeof HomeRoute
-  '/meet-and-assist': typeof MeetAndAssistRoute
-  '/mice': typeof MiceRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/passport-services': typeof PassportServicesRoute
   '/team': typeof TeamRoute
-  '/travel-insurance': typeof TravelInsuranceRoute
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
-  '/visa-services': typeof VisaServicesRoute
   '/visanix': typeof VisanixRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/api/admin-auth': typeof ApiAdminAuthRoute
   '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/apostille-attestation': typeof ApostilleAttestationRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRoute
   '/faq': typeof FaqRoute
   '/featured-projects': typeof FeaturedProjectsRoute
-  '/flights-and-stay': typeof FlightsAndStayRoute
-  '/holiday-packages': typeof HolidayPackagesRoute
   '/home': typeof HomeRoute
-  '/meet-and-assist': typeof MeetAndAssistRoute
-  '/mice': typeof MiceRoute
   '/news': typeof NewsRouteWithChildren
   '/partners': typeof PartnersRoute
-  '/passport-services': typeof PassportServicesRoute
   '/team': typeof TeamRoute
-  '/travel-insurance': typeof TravelInsuranceRoute
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
-  '/visa-services': typeof VisaServicesRoute
   '/visanix': typeof VisanixRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/api/admin-auth': typeof ApiAdminAuthRoute
   '/news/$slug': typeof NewsSlugRoute
 }
 export interface FileRouteTypes {
@@ -221,98 +176,77 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/apostille-attestation'
+    | '/admin'
     | '/contact'
     | '/destinations'
     | '/faq'
     | '/featured-projects'
-    | '/flights-and-stay'
-    | '/holiday-packages'
     | '/home'
-    | '/meet-and-assist'
-    | '/mice'
     | '/news'
     | '/partners'
-    | '/passport-services'
     | '/team'
-    | '/travel-insurance'
     | '/trouvaille'
     | '/values'
-    | '/visa-services'
     | '/visanix'
+    | '/admin/dashboard'
+    | '/api/admin-auth'
     | '/news/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/apostille-attestation'
+    | '/admin'
     | '/contact'
     | '/destinations'
     | '/faq'
     | '/featured-projects'
-    | '/flights-and-stay'
-    | '/holiday-packages'
     | '/home'
-    | '/meet-and-assist'
-    | '/mice'
     | '/news'
     | '/partners'
-    | '/passport-services'
     | '/team'
-    | '/travel-insurance'
     | '/trouvaille'
     | '/values'
-    | '/visa-services'
     | '/visanix'
+    | '/admin/dashboard'
+    | '/api/admin-auth'
     | '/news/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/apostille-attestation'
+    | '/admin'
     | '/contact'
     | '/destinations'
     | '/faq'
     | '/featured-projects'
-    | '/flights-and-stay'
-    | '/holiday-packages'
     | '/home'
-    | '/meet-and-assist'
-    | '/mice'
     | '/news'
     | '/partners'
-    | '/passport-services'
     | '/team'
-    | '/travel-insurance'
     | '/trouvaille'
     | '/values'
-    | '/visa-services'
     | '/visanix'
+    | '/admin/dashboard'
+    | '/api/admin-auth'
     | '/news/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  ApostilleAttestationRoute: typeof ApostilleAttestationRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   DestinationsRoute: typeof DestinationsRoute
   FaqRoute: typeof FaqRoute
   FeaturedProjectsRoute: typeof FeaturedProjectsRoute
-  FlightsAndStayRoute: typeof FlightsAndStayRoute
-  HolidayPackagesRoute: typeof HolidayPackagesRoute
   HomeRoute: typeof HomeRoute
-  MeetAndAssistRoute: typeof MeetAndAssistRoute
-  MiceRoute: typeof MiceRoute
   NewsRoute: typeof NewsRouteWithChildren
   PartnersRoute: typeof PartnersRoute
-  PassportServicesRoute: typeof PassportServicesRoute
   TeamRoute: typeof TeamRoute
-  TravelInsuranceRoute: typeof TravelInsuranceRoute
   TrouvailleRoute: typeof TrouvailleRoute
   ValuesRoute: typeof ValuesRoute
-  VisaServicesRoute: typeof VisaServicesRoute
   VisanixRoute: typeof VisanixRoute
+  ApiAdminAuthRoute: typeof ApiAdminAuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -331,11 +265,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/apostille-attestation': {
-      id: '/apostille-attestation'
-      path: '/apostille-attestation'
-      fullPath: '/apostille-attestation'
-      preLoaderRoute: typeof ApostilleAttestationRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -366,39 +300,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturedProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/flights-and-stay': {
-      id: '/flights-and-stay'
-      path: '/flights-and-stay'
-      fullPath: '/flights-and-stay'
-      preLoaderRoute: typeof FlightsAndStayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/holiday-packages': {
-      id: '/holiday-packages'
-      path: '/holiday-packages'
-      fullPath: '/holiday-packages'
-      preLoaderRoute: typeof HolidayPackagesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/home': {
       id: '/home'
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/meet-and-assist': {
-      id: '/meet-and-assist'
-      path: '/meet-and-assist'
-      fullPath: '/meet-and-assist'
-      preLoaderRoute: typeof MeetAndAssistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mice': {
-      id: '/mice'
-      path: '/mice'
-      fullPath: '/mice'
-      preLoaderRoute: typeof MiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -415,25 +321,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/passport-services': {
-      id: '/passport-services'
-      path: '/passport-services'
-      fullPath: '/passport-services'
-      preLoaderRoute: typeof PassportServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/team': {
       id: '/team'
       path: '/team'
       fullPath: '/team'
       preLoaderRoute: typeof TeamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/travel-insurance': {
-      id: '/travel-insurance'
-      path: '/travel-insurance'
-      fullPath: '/travel-insurance'
-      preLoaderRoute: typeof TravelInsuranceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trouvaille': {
@@ -450,18 +342,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ValuesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/visa-services': {
-      id: '/visa-services'
-      path: '/visa-services'
-      fullPath: '/visa-services'
-      preLoaderRoute: typeof VisaServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/visanix': {
       id: '/visanix'
       path: '/visanix'
       fullPath: '/visanix'
       preLoaderRoute: typeof VisanixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/api/admin-auth': {
+      id: '/api/admin-auth'
+      path: '/api/admin-auth'
+      fullPath: '/api/admin-auth'
+      preLoaderRoute: typeof ApiAdminAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news/$slug': {
@@ -473,6 +372,16 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AdminRouteChildren {
+  AdminDashboardRoute: typeof AdminDashboardRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminDashboardRoute: AdminDashboardRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface NewsRouteChildren {
   NewsSlugRoute: typeof NewsSlugRoute
@@ -487,25 +396,19 @@ const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  ApostilleAttestationRoute: ApostilleAttestationRoute,
+  AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   DestinationsRoute: DestinationsRoute,
   FaqRoute: FaqRoute,
   FeaturedProjectsRoute: FeaturedProjectsRoute,
-  FlightsAndStayRoute: FlightsAndStayRoute,
-  HolidayPackagesRoute: HolidayPackagesRoute,
   HomeRoute: HomeRoute,
-  MeetAndAssistRoute: MeetAndAssistRoute,
-  MiceRoute: MiceRoute,
   NewsRoute: NewsRouteWithChildren,
   PartnersRoute: PartnersRoute,
-  PassportServicesRoute: PassportServicesRoute,
   TeamRoute: TeamRoute,
-  TravelInsuranceRoute: TravelInsuranceRoute,
   TrouvailleRoute: TrouvailleRoute,
   ValuesRoute: ValuesRoute,
-  VisaServicesRoute: VisaServicesRoute,
   VisanixRoute: VisanixRoute,
+  ApiAdminAuthRoute: ApiAdminAuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
