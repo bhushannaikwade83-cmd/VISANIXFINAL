@@ -1,13 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const API_URL = "https://api1.digitrixmedia.com/visanix/api";
 
 export const Route = createFileRoute("/admin")({
   component: AdminLogin,
 });
 
 function AdminLogin() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -25,17 +28,34 @@ function AdminLogin() {
     }
 
     try {
-      // TODO: Connect to backend authentication
-      console.log("Login attempt:", { email, password });
+      const response = await fetch(`${API_URL}/admin-auth?action=login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
 
-      // For now, just store in localStorage
-      localStorage.setItem("admin-token", "temp-token");
-      localStorage.setItem("admin-email", email);
+      const data = await response.json();
 
-      // Redirect to dashboard (TODO: create dashboard)
-      window.location.href = "/admin/dashboard";
+      if (!response.ok) {
+        setError(data.error || "Login failed. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      if (data.success && data.token) {
+        localStorage.setItem("admin-token", data.token);
+        localStorage.setItem("admin-email", data.email);
+        localStorage.setItem("admin-username", data.username);
+
+        navigate({ to: "/admin/dashboard" });
+      } else {
+        setError("Login failed. Please try again.");
+      }
     } catch (err) {
-      setError("Login failed. Please try again.");
+      setError("Connection error. Please check your internet connection.");
+      console.error("Login error:", err);
     } finally {
       setLoading(false);
     }
