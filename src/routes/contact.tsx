@@ -188,7 +188,7 @@ function Contact() {
       <section className="section">
         <div className="site-container">
           <div style={{ display: "flex", flexDirection: "row", gap: "60px", alignItems: "flex-start", flexWrap: "wrap" }} className="contact-layout">
-            <div style={{ order: 1, flex: "1 1 calc(50% - 30px)", minWidth: "0" }}>
+            <div style={{ order: 1, minWidth: "0" }} className="contact-form-wrapper">
               <h2 style={{ marginBottom: "30px" }}>Send us an Enquiry</h2>
 
               {sent ? (
@@ -253,7 +253,7 @@ function Contact() {
               )}
             </div>
 
-            <div style={{ order: 2, flex: "1 1 calc(50% - 30px)", minWidth: "0" }}>
+            <div style={{ order: 2, minWidth: "0" }} className="contact-info-wrapper">
               <h2 style={{ marginBottom: "30px" }}>Contact Information</h2>
 
               {contactInfo && (
