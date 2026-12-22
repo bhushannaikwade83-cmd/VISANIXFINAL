@@ -363,13 +363,9 @@ function AdminDashboard() {
 
   const menuItems = [
     { id: "news", label: "News", icon: Bell, description: "Manage and publish news" },
-<<<<<<< HEAD
-    { id: "branches", label: "Branches", icon: Building, description: "Manage office branches" },
-=======
     { id: "contact", label: "Contact Info", icon: MessageSquare, description: "Manage contact details" },
     { id: "branches", label: "Branches", icon: Building, description: "Manage office branches" },
     { id: "social", label: "Social Media", icon: Users, description: "Manage social media links" },
->>>>>>> 4b5d6b9c74a52b531ec74ac47bfb3d133a096520
     { id: "enquiries", label: "Enquiries", icon: MessageSquare, description: "View form submissions" },
     { id: "settings", label: "Settings", icon: Settings, description: "System settings" },
   ];
@@ -618,10 +614,8 @@ function AdminDashboard() {
             </div>
           </div>
         );
-<<<<<<< HEAD
       case "branches":
         return <AdminBranches />;
-=======
       case "contact":
         return (
           <div style={{ padding: "2rem" }}>
@@ -688,7 +682,6 @@ function AdminDashboard() {
             </div>
           </div>
         );
->>>>>>> 4b5d6b9c74a52b531ec74ac47bfb3d133a096520
       case "enquiries":
         return (
           <div style={{ padding: "2rem" }}>

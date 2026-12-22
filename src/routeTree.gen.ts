@@ -23,7 +23,6 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as TrouvailleRouteImport } from './routes/trouvaille'
 import { Route as ValuesRouteImport } from './routes/values'
 import { Route as VisanixRouteImport } from './routes/visanix'
-import { Route as AdminBranchesRouteImport } from './routes/admin.branches'
 import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
 import { Route as ApiAdminAuthRouteImport } from './routes/api/admin-auth'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
@@ -98,11 +97,6 @@ const VisanixRoute = VisanixRouteImport.update({
   path: '/visanix',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminBranchesRoute = AdminBranchesRouteImport.update({
-  id: '/branches',
-  path: '/branches',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminDashboardRoute = AdminDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -134,7 +128,6 @@ export interface FileRoutesByFullPath {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
-  '/admin/branches': typeof AdminBranchesRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -154,7 +147,6 @@ export interface FileRoutesByTo {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
-  '/admin/branches': typeof AdminBranchesRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -175,7 +167,6 @@ export interface FileRoutesById {
   '/trouvaille': typeof TrouvailleRoute
   '/values': typeof ValuesRoute
   '/visanix': typeof VisanixRoute
-  '/admin/branches': typeof AdminBranchesRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/api/admin-auth': typeof ApiAdminAuthRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -197,7 +188,6 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
-    | '/admin/branches'
     | '/admin/dashboard'
     | '/api/admin-auth'
     | '/news/$slug'
@@ -217,7 +207,6 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
-    | '/admin/branches'
     | '/admin/dashboard'
     | '/api/admin-auth'
     | '/news/$slug'
@@ -237,7 +226,6 @@ export interface FileRouteTypes {
     | '/trouvaille'
     | '/values'
     | '/visanix'
-    | '/admin/branches'
     | '/admin/dashboard'
     | '/api/admin-auth'
     | '/news/$slug'
@@ -361,13 +349,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VisanixRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/branches': {
-      id: '/admin/branches'
-      path: '/branches'
-      fullPath: '/admin/branches'
-      preLoaderRoute: typeof AdminBranchesRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/admin/dashboard': {
       id: '/admin/dashboard'
       path: '/dashboard'
@@ -393,12 +374,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
-  AdminBranchesRoute: typeof AdminBranchesRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminBranchesRoute: AdminBranchesRoute,
   AdminDashboardRoute: AdminDashboardRoute,
 }
 
