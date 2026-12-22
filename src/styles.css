@@ -149,7 +149,7 @@
 .brand-link:hover .brand-plate,.brand-link:focus-visible .brand-plate,.footer .brand-plate:hover{background:var(--warm-ivory);border-color:var(--primary)}
 
 /* Contact page mobile layout - form first, then contact info below */
-@media(max-width:1000px){.contact-layout{grid-template-columns:1fr}}
+@media(max-width:1000px){.contact-layout{flex-direction:column;gap:40px}}.contact-layout>div{flex:1 1 calc(50% - 30px)}
 
 /* Admin panel login */
 .admin-login-container{min-height:100svh;display:flex;align-items:center;justify-content:center;background:var(--background);padding:20px}
