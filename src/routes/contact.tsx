@@ -287,10 +287,15 @@ function Contact() {
                       <MapPin size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
                       <div>
                         <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Address</p>
-                        <p style={{ fontWeight: "600", color: "var(--hero)", margin: 0 }}>
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contactInfo.address}, ${contactInfo.city}, ${contactInfo.state} ${contactInfo.zip}, ${contactInfo.country}`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ fontWeight: "600", color: "var(--hero)", margin: 0, textDecoration: "none", cursor: "pointer" }}
+                        >
                           {contactInfo.address}
                           {contactInfo.city && `, ${contactInfo.city}`}
-                        </p>
+                        </a>
                       </div>
                     </div>
                   )}
