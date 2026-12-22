@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus } from "lucide-react";
+import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus, Building } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AdminBranches from "./-admin.branches";
 import "@/lib/security";
 
 export const Route = createFileRoute("/admin/dashboard")({
@@ -223,6 +224,7 @@ function AdminDashboard() {
 
   const menuItems = [
     { id: "news", label: "News", icon: Bell, description: "Manage and publish news" },
+    { id: "branches", label: "Branches", icon: Building, description: "Manage office branches" },
     { id: "enquiries", label: "Enquiries", icon: MessageSquare, description: "View form submissions" },
     { id: "users", label: "Users", icon: Users, description: "Manage admin users" },
     { id: "settings", label: "Settings", icon: Settings, description: "System settings" },
@@ -432,6 +434,8 @@ function AdminDashboard() {
             </div>
           </div>
         );
+      case "branches":
+        return <AdminBranches />;
       case "enquiries":
         return (
           <div style={{ padding: "2rem" }}>
