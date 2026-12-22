@@ -679,6 +679,16 @@ function AdminDashboard() {
             </div>
           </div>
         );
+      case "branches":
+        return (
+          <div style={{ padding: "2rem" }}>
+            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>Office Branches</h2>
+            <p style={{ color: "var(--muted-foreground)", marginBottom: "2rem" }}>Manage office branch locations</p>
+            <div style={{ background: "var(--muted)", padding: "2rem", borderRadius: "8px", textAlign: "center", color: "var(--muted-foreground)" }}>
+              <p>Coming soon...</p>
+            </div>
+          </div>
+        );
       case "enquiries":
         return (
           <div style={{ padding: "2rem" }}>
