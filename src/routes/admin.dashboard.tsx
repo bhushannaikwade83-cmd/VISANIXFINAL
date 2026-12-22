@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
-import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus, Bold, Italic, Underline, RotateCcw } from "lucide-react";
+import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus, Bold, Italic, Underline, RotateCcw, Building } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import "@/lib/security";
 
@@ -363,6 +363,7 @@ function AdminDashboard() {
   const menuItems = [
     { id: "news", label: "News", icon: Bell, description: "Manage and publish news" },
     { id: "contact", label: "Contact Info", icon: MessageSquare, description: "Manage contact details" },
+    { id: "branches", label: "Branches", icon: Building, description: "Manage office branches" },
     { id: "social", label: "Social Media", icon: Users, description: "Manage social media links" },
     { id: "enquiries", label: "Enquiries", icon: MessageSquare, description: "View form submissions" },
     { id: "settings", label: "Settings", icon: Settings, description: "System settings" },
