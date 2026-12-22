@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus, Bold, Italic, Underline, RotateCcw, Building } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AdminBranches from "./-admin.branches";
 import "@/lib/security";
 
 export const Route = createFileRoute("/admin/dashboard")({
@@ -613,6 +614,8 @@ function AdminDashboard() {
             </div>
           </div>
         );
+      case "branches":
+        return <AdminBranches />;
       case "contact":
         return (
           <div style={{ padding: "2rem" }}>
