@@ -17,10 +17,22 @@ if (!isset($_FILES['image'])) {
 
 $file = $_FILES['image'];
 
-// Validate file
-$allowed_types = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-if (!in_array($file['type'], $allowed_types)) {
+// Validate file - check actual file content, not client-provided MIME type
+$allowed_extensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+$ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+
+if (!in_array($ext, $allowed_extensions)) {
     sendResponse(['error' => 'Invalid file type. Only JPEG, PNG, GIF, WebP allowed'], 400);
+}
+
+// Use finfo to verify actual file type
+$finfo = finfo_open(FILEINFO_MIME_TYPE);
+$mime_type = finfo_file($finfo, $file['tmp_name']);
+finfo_close($finfo);
+
+$allowed_mimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+if (!in_array($mime_type, $allowed_mimes)) {
+    sendResponse(['error' => 'File content is not a valid image'], 400);
 }
 
 $max_size = 5 * 1024 * 1024; // 5MB
