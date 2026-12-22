@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Eyebrow, PageHero, headMeta } from "@/components/page-primitives";
 import hero from "@/assets/visanix-hero.jpg";
@@ -17,7 +17,17 @@ interface NewsItem {
   featured_image?: string;
 }
 
+// Parent route: /news/<slug> is a child route, so it must render through <Outlet />.
+// Without this, the article URL shows the news list instead of the article.
 function NewsPage() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (pathname !== "/news" && pathname !== "/news/") {
+    return <Outlet />;
+  }
+  return <NewsList />;
+}
+
+function NewsList() {
   const navigate = useNavigate();
   const [newsList, setNewsList] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -113,10 +123,7 @@ function NewsPage() {
                     <h3 style={{ fontSize: "1.5rem", fontWeight: "600", marginBottom: "0.75rem", color: "var(--foreground)" }}>
                       {news.title}
                     </h3>
-                    <p style={{ color: "var(--muted-foreground)", lineHeight: "1.6", marginBottom: "1rem" }}>
-                      {news.excerpt}
-                    </p>
-                    <a href="#" onClick={(e) => { e.preventDefault(); navigate({ to: `/news/${news.slug}` }); }} style={{ color: "var(--hero)", fontWeight: "600", textDecoration: "none" }}>
+                    <a href="#" onClick={(e) => { e.preventDefault(); navigate({ to: `/news/${news.slug}` }); }} style={{ display: "inline-block", background: "var(--hero)", color: "#fff", fontWeight: "700", padding: "0.6rem 1.25rem", borderRadius: "6px", textDecoration: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.15)" }}>
                       Read full news →
                     </a>
                   </div>

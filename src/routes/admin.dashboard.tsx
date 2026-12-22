@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
-import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Bell, LogOut, Menu, X, Home, MessageSquare, Settings, Users, Edit2, Trash2, Plus, Bold, Italic, Underline, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import "@/lib/security";
 
@@ -18,17 +18,109 @@ function AdminDashboard() {
   const [newsList, setNewsList] = useState([]);
   const [showNewsForm, setShowNewsForm] = useState(false);
   const [editingNews, setEditingNews] = useState(null);
-  const [newsForm, setNewsForm] = useState({ title: "", content: "", excerpt: "", date_published: "", featured_image: "", is_published: 1 });
+  const [newsForm, setNewsForm] = useState({ title: "", content: "", date_published: "", featured_image: "", is_published: 1 });
   const [loading, setLoading] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadError, setUploadError] = useState("");
+  const contentEditorRef = useRef(null);
 
-  // Load news on component mount
+  // Contact info state
+  const [contactInfo, setContactInfo] = useState({ phone: "", email: "", alt_email: "", address: "", city: "", state: "", zip: "", country: "" });
+  const [contactLoading, setContactLoading] = useState(false);
+
+  // Social media state
+  const [socialMedia, setSocialMedia] = useState([]);
+  const [socialLoading, setSocialLoading] = useState(false);
+
+  // Load data based on active menu
   useEffect(() => {
     if (activeMenu === "news") {
       loadNews();
+    } else if (activeMenu === "contact") {
+      loadContactInfo();
+    } else if (activeMenu === "social") {
+      loadSocialMedia();
     }
   }, [activeMenu]);
+
+  const loadContactInfo = async () => {
+    setContactLoading(true);
+    try {
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/contact-api.php?action=contact");
+      const data = await response.json();
+      if (data.success) {
+        setContactInfo(data.data);
+      }
+    } catch (err) {
+      console.error("Error loading contact info:", err);
+    }
+    setContactLoading(false);
+  };
+
+  const loadSocialMedia = async () => {
+    setSocialLoading(true);
+    try {
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/contact-api.php?action=social");
+      const data = await response.json();
+      if (data.success) {
+        setSocialMedia(data.data);
+      }
+    } catch (err) {
+      console.error("Error loading social media:", err);
+    }
+    setSocialLoading(false);
+  };
+
+  const handleSaveContact = async () => {
+    setContactLoading(true);
+    try {
+      const token = sessionStorage.getItem("admin-token");
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/contact-api.php?action=contact", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify(contactInfo)
+      });
+      const data = await response.json();
+      if (data.success) {
+        alert("Contact info updated!");
+        loadContactInfo();
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (err) {
+      alert("Error saving contact info: " + err.message);
+    }
+    setContactLoading(false);
+  };
+
+  const handleSaveSocial = async (socialId, url) => {
+    setSocialLoading(true);
+    try {
+      const token = sessionStorage.getItem("admin-token");
+      const response = await fetch("https://api1.digitrixmedia.com/visanix/api/contact-api.php?action=social", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({ id: socialId, url: url })
+      });
+      const data = await response.json();
+      if (data.success) {
+        alert("Social media link updated!");
+        loadSocialMedia();
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (err) {
+      alert("Error saving social media: " + err.message);
+    }
+    setSocialLoading(false);
+  };
+
+  // Clear content editor when creating new news
+  useEffect(() => {
+    if (contentEditorRef.current && showNewsForm && !editingNews) {
+      contentEditorRef.current.innerHTML = "";
+    }
+  }, [showNewsForm, editingNews]);
 
   const loadNews = async () => {
     setLoading(true);
@@ -71,6 +163,10 @@ function AdminDashboard() {
       const token = sessionStorage.getItem("admin-token");
       console.log("🔑 Token:", token ? "✅ Present (" + token.substring(0, 20) + "...)" : "❌ Missing");
 
+      const dataToSend = {
+        ...newsForm
+      };
+
       const method = editingNews ? "PUT" : "POST";
       const url = editingNews
         ? `https://api1.digitrixmedia.com/visanix/api/news-api.php?action=update&id=${editingNews.id}`
@@ -79,7 +175,7 @@ function AdminDashboard() {
       console.log("🔄 Saving news...");
       console.log("📍 Method:", method);
       console.log("📍 URL:", url);
-      console.log("📝 Data:", newsForm);
+      console.log("📝 Data:", dataToSend);
 
       const response = await fetch(url, {
         method,
@@ -87,7 +183,7 @@ function AdminDashboard() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`
         },
-        body: JSON.stringify(newsForm)
+        body: JSON.stringify(dataToSend)
       });
 
       console.log("📡 Response Status:", response.status);
@@ -102,7 +198,7 @@ function AdminDashboard() {
         console.log("🎉 News saved successfully!");
         setShowNewsForm(false);
         setEditingNews(null);
-        setNewsForm({ title: "", content: "", excerpt: "", date_published: "", featured_image: "", is_published: 1 });
+        setNewsForm({ title: "", content: "", date_published: "", featured_image: "", is_published: 1 });
         loadNews();
       } else {
         console.error("❌ Save Error:", data.error);
@@ -154,15 +250,34 @@ function AdminDashboard() {
 
   const handleEditNews = (news) => {
     setEditingNews(news);
-    setNewsForm({
-      title: news.title,
-      content: news.content,
-      excerpt: news.excerpt,
-      date_published: news.date_published,
-      featured_image: news.featured_image || "",
-      is_published: news.is_published
-    });
     setShowNewsForm(true);
+
+    fetch(
+      `https://api1.digitrixmedia.com/visanix/api/news-api.php?action=get&id=${news.id}`
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success && data.data) {
+          const fullNews = data.data;
+          setNewsForm({
+            title: fullNews.title,
+            content: fullNews.content,
+            excerpt: fullNews.excerpt,
+            date_published: fullNews.date_published,
+            featured_image: fullNews.featured_image || "",
+            is_published: fullNews.is_published
+          });
+
+          setTimeout(() => {
+            if (contentEditorRef.current) {
+              contentEditorRef.current.innerHTML = fullNews.content || "";
+            }
+          }, 100);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching full news:", err);
+      });
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -214,6 +329,30 @@ function AdminDashboard() {
     setUploadingImage(false);
   };
 
+  const [activeFormats, setActiveFormats] = useState({ bold: false, italic: false, underline: false });
+
+  const applyFormat = (command) => {
+    document.execCommand(command, false, null);
+    contentEditorRef.current?.focus();
+    updateFormatState();
+  };
+
+  const updateFormatState = () => {
+    setTimeout(() => {
+      setActiveFormats({
+        bold: document.queryCommandState("bold"),
+        italic: document.queryCommandState("italic"),
+        underline: document.queryCommandState("underline"),
+      });
+    }, 50);
+  };
+
+  const clearFormatting = () => {
+    document.execCommand("removeFormat", false, null);
+    contentEditorRef.current?.focus();
+    updateFormatState();
+  };
+
   const handleLogout = () => {
     sessionStorage.removeItem("admin-token");
     sessionStorage.removeItem("admin-email");
@@ -223,8 +362,9 @@ function AdminDashboard() {
 
   const menuItems = [
     { id: "news", label: "News", icon: Bell, description: "Manage and publish news" },
+    { id: "contact", label: "Contact Info", icon: MessageSquare, description: "Manage contact details" },
+    { id: "social", label: "Social Media", icon: Users, description: "Manage social media links" },
     { id: "enquiries", label: "Enquiries", icon: MessageSquare, description: "View form submissions" },
-    { id: "users", label: "Users", icon: Users, description: "Manage admin users" },
     { id: "settings", label: "Settings", icon: Settings, description: "System settings" },
   ];
 
@@ -238,7 +378,7 @@ function AdminDashboard() {
                 <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "0.5rem" }}>News</h2>
                 <p style={{ color: "var(--muted-foreground)" }}>Manage and publish news updates</p>
               </div>
-              <Button onClick={() => { setShowNewsForm(true); setEditingNews(null); setNewsForm({ title: "", content: "", excerpt: "", date_published: "", is_published: 1 }); }} variant="hero" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              <Button onClick={() => { setShowNewsForm(true); setEditingNews(null); setNewsForm({ title: "", content: "", date_published: "", is_published: 1 }); }} variant="hero" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <Plus size={18} /> Add News
               </Button>
             </div>
@@ -248,7 +388,7 @@ function AdminDashboard() {
                 <h3 style={{ marginBottom: "1rem", fontWeight: "600" }}>{editingNews ? "Edit News" : "Add New News"}</h3>
                 <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                   <input type="text" placeholder="News Title *" value={newsForm.title} onChange={(e) => setNewsForm({...newsForm, title: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
-                  <input type="date" value={newsForm.date_published} onChange={(e) => setNewsForm({...newsForm, date_published: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                  <input type="date" value={newsForm.date_published} min={new Date().toLocaleDateString("en-CA")} max={new Date(Date.now() + 864e5).toLocaleDateString("en-CA")} onChange={(e) => { const v = e.target.value; const today = new Date().toLocaleDateString("en-CA"); const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString("en-CA"); if (v && (v < today || v > tomorrow)) return; setNewsForm({...newsForm, date_published: v}); }} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
 
                   <div>
                     <style>{`
@@ -381,8 +521,19 @@ function AdminDashboard() {
                       <div className="upload-preview">
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                           <div>
-                            <img src={newsForm.featured_image} alt="Featured" />
+                            <img
+                              src={newsForm.featured_image}
+                              alt="Featured"
+                              width={200}
+                              height={200}
+                              style={{ width: "200px", height: "200px", objectFit: "cover", display: "block", borderRadius: "6px", background: "var(--muted)" }}
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                                e.currentTarget.insertAdjacentHTML("afterend", `<div style="font-size:0.8rem;word-break:break-all;color:var(--destructive,#c33)">Image preview failed. URL: ${newsForm.featured_image}</div>`);
+                              }}
+                            />
                             <div className="upload-success">✅ Photo uploaded successfully!</div>
+                            <a href={newsForm.featured_image} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: "0.5rem", fontSize: "0.8rem", color: "var(--primary)" }}>Open full image</a>
                           </div>
                           <button
                             onClick={() => setNewsForm({...newsForm, featured_image: ""})}
@@ -395,8 +546,37 @@ function AdminDashboard() {
                     )}
                   </div>
 
-                  <textarea placeholder="News Content *" rows={6} value={newsForm.content} onChange={(e) => setNewsForm({...newsForm, content: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
-                  <textarea placeholder="Short Excerpt (optional)" rows={3} value={newsForm.excerpt} onChange={(e) => setNewsForm({...newsForm, excerpt: e.target.value})} style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                  <div>
+                    <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.5rem", padding: "0.5rem", background: "var(--background)", border: "1px solid var(--border)", borderRadius: "6px" }}>
+                      <button onClick={() => applyFormat("bold")} onMouseUp={updateFormatState} style={{ padding: "0.5rem", background: activeFormats.bold ? "var(--primary)" : "transparent", color: activeFormats.bold ? "white" : "inherit", border: `2px solid ${activeFormats.bold ? "var(--primary)" : "var(--border)"}`, borderRadius: "4px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: activeFormats.bold ? "700" : "400", transition: "all 0.2s" }} title="Bold (Ctrl+B)">
+                        <Bold size={18} />
+                      </button>
+                      <button onClick={() => applyFormat("italic")} onMouseUp={updateFormatState} style={{ padding: "0.5rem", background: activeFormats.italic ? "var(--primary)" : "transparent", color: activeFormats.italic ? "white" : "inherit", border: `2px solid ${activeFormats.italic ? "var(--primary)" : "var(--border)"}`, borderRadius: "4px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontStyle: activeFormats.italic ? "italic" : "normal", transition: "all 0.2s" }} title="Italic (Ctrl+I)">
+                        <Italic size={18} />
+                      </button>
+                      <button onClick={() => applyFormat("underline")} onMouseUp={updateFormatState} style={{ padding: "0.5rem", background: activeFormats.underline ? "var(--primary)" : "transparent", color: activeFormats.underline ? "white" : "inherit", border: `2px solid ${activeFormats.underline ? "var(--primary)" : "var(--border)"}`, borderRadius: "4px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: activeFormats.underline ? "underline" : "none", transition: "all 0.2s" }} title="Underline (Ctrl+U)">
+                        <Underline size={18} />
+                      </button>
+                    </div>
+                    <div
+                      ref={contentEditorRef}
+                      contentEditable
+                      suppressContentEditableWarning
+                      onInput={(e) => { setNewsForm({...newsForm, content: e.currentTarget.innerHTML}); updateFormatState(); }}
+                      onMouseUp={updateFormatState}
+                      onMouseDown={updateFormatState}
+                      onKeyUp={updateFormatState}
+                      onKeyDown={updateFormatState}
+                      onClick={updateFormatState}
+                      onPaste={(e) => {
+                        e.preventDefault();
+                        const text = e.clipboardData?.getData("text/plain") || "";
+                        document.execCommand("insertText", false, text);
+                      }}
+                      style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit", minHeight: "150px", whiteSpace: "pre-wrap", wordBreak: "break-word", background: "var(--background)", color: "var(--foreground)", outline: "none" }}
+                    />
+
+                  </div>
                   <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                     <input type="checkbox" checked={newsForm.is_published} onChange={(e) => setNewsForm({...newsForm, is_published: e.target.checked ? 1 : 0})} />
                     <span>Publish</span>
@@ -412,12 +592,12 @@ function AdminDashboard() {
             {loading && !showNewsForm && <p style={{ textAlign: "center", color: "var(--muted-foreground)" }}>Loading...</p>}
 
             <div style={{ display: "grid", gap: "1rem" }}>
-              {newsList.map((news) => (
+              {newsList.filter((news) => !editingNews || news.id !== editingNews.id).map((news) => (
                 <div key={news.id} style={{ background: "var(--muted)", padding: "1.5rem", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                   <div style={{ flex: 1 }}>
                     <h4 style={{ fontWeight: "600", marginBottom: "0.5rem" }}>{news.title}</h4>
                     <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", marginBottom: "0.5rem" }}>{news.date_published}</p>
-                    <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)" }}>{news.excerpt ? news.excerpt.substring(0, 100) + "..." : "No excerpt"}</p>
+                    <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)" }}>{news.content ? news.content.replace(/<[^>]*>/g, '').split(/[.!?]+/).slice(0, 2).join('. ').substring(0, 150) + "..." : "No content"}</p>
                   </div>
                   <div style={{ display: "flex", gap: "0.5rem" }}>
                     <button onClick={() => handleEditNews(news)} style={{ padding: "0.5rem", background: "transparent", border: "none", cursor: "pointer", color: "var(--hero)" }}>
@@ -427,6 +607,72 @@ function AdminDashboard() {
                       <Trash2 size={18} />
                     </button>
                   </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case "contact":
+        return (
+          <div style={{ padding: "2rem" }}>
+            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>Contact Information</h2>
+            <p style={{ color: "var(--muted-foreground)", marginBottom: "2rem" }}>Manage contact details</p>
+            <div style={{ background: "var(--background)", border: "1px solid var(--border)", borderRadius: "8px", padding: "2rem", maxWidth: "600px" }}>
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>Phone</label>
+                <input type="text" value={contactInfo.phone} onChange={(e) => setContactInfo({...contactInfo, phone: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+              </div>
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>Email</label>
+                <input type="email" value={contactInfo.email} onChange={(e) => setContactInfo({...contactInfo, email: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+              </div>
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>Alt Email</label>
+                <input type="email" value={contactInfo.alt_email} onChange={(e) => setContactInfo({...contactInfo, alt_email: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+              </div>
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>Address</label>
+                <textarea value={contactInfo.address} onChange={(e) => setContactInfo({...contactInfo, address: e.target.value})} rows={3} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+              </div>
+              <div style={{ marginBottom: "1rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+                <div>
+                  <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>City</label>
+                  <input type="text" value={contactInfo.city} onChange={(e) => setContactInfo({...contactInfo, city: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                </div>
+                <div>
+                  <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>State</label>
+                  <input type="text" value={contactInfo.state} onChange={(e) => setContactInfo({...contactInfo, state: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                </div>
+              </div>
+              <div style={{ marginBottom: "2rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+                <div>
+                  <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>ZIP</label>
+                  <input type="text" value={contactInfo.zip} onChange={(e) => setContactInfo({...contactInfo, zip: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                </div>
+                <div>
+                  <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>Country</label>
+                  <input type="text" value={contactInfo.country} onChange={(e) => setContactInfo({...contactInfo, country: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+                </div>
+              </div>
+              <button onClick={handleSaveContact} disabled={contactLoading} style={{ padding: "0.75rem 1.5rem", background: "var(--hero)", color: "white", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: "600" }}>
+                {contactLoading ? "Saving..." : "Save Contact Info"}
+              </button>
+            </div>
+          </div>
+        );
+      case "social":
+        return (
+          <div style={{ padding: "2rem" }}>
+            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>Social Media Links</h2>
+            <p style={{ color: "var(--muted-foreground)", marginBottom: "2rem" }}>Manage social media links</p>
+            <div style={{ display: "grid", gap: "1.5rem", maxWidth: "600px" }}>
+              {socialMedia.map((social) => (
+                <div key={social.id} style={{ background: "var(--background)", border: "1px solid var(--border)", borderRadius: "8px", padding: "1.5rem" }}>
+                  <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600", textTransform: "capitalize" }}>{social.platform}</label>
+                  <input type="url" defaultValue={social.url} onChange={(e) => { const updated = [...socialMedia]; const idx = updated.findIndex(s => s.id === social.id); updated[idx].url = e.target.value; setSocialMedia(updated); }} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit", marginBottom: "1rem" }} />
+                  <button onClick={() => handleSaveSocial(social.id, socialMedia.find(s => s.id === social.id).url)} disabled={socialLoading} style={{ padding: "0.5rem 1rem", background: "var(--hero)", color: "white", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: "600", fontSize: "0.9rem" }}>
+                    Save Link
+                  </button>
                 </div>
               ))}
             </div>

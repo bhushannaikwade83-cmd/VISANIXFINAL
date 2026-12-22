@@ -40,12 +40,16 @@ function getNewsList() {
     $offset = ($page - 1) * $limit;
 
     $result = $db->query("
-        SELECT id, title, slug, excerpt, featured_image, date_published, created_at
+        SELECT id, title, slug, content, featured_image, date_published, created_at
         FROM news
         WHERE is_published = 1
         ORDER BY date_published DESC
         LIMIT $offset, $limit
     ");
+
+    if (!$result) {
+        sendResponse(['error' => 'Database query failed: ' . $db->error], 500);
+    }
 
     $news = [];
     while ($row = $result->fetch_assoc()) {
@@ -106,7 +110,6 @@ function createNews($data) {
 
     $title = $db->real_escape_string($data['title']);
     $slug = generateSlug($data['title']);
-    $excerpt = $db->real_escape_string($data['excerpt'] ?? substr(strip_tags($data['content']), 0, 200));
     $content = $db->real_escape_string($data['content']);
     $featured_image = $data['featured_image'] ?? null;
     $date_published = $db->real_escape_string($data['date_published']);
@@ -114,8 +117,8 @@ function createNews($data) {
 
     $featured_image_sql = $featured_image ? "'$featured_image'" : "NULL";
 
-    $query = "INSERT INTO news (title, slug, excerpt, content, featured_image, date_published, is_published)
-              VALUES ('$title', '$slug', '$excerpt', '$content', $featured_image_sql, '$date_published', $is_published)";
+    $query = "INSERT INTO news (title, slug, content, featured_image, date_published, is_published)
+              VALUES ('$title', '$slug', '$content', $featured_image_sql, '$date_published', $is_published)";
 
     if ($db->query($query)) {
         sendResponse(['success' => true, 'id' => $db->insert_id], 201);
@@ -144,7 +147,6 @@ function updateNews($id, $data) {
 
     $updates = [];
     if (isset($data['title'])) $updates[] = "title = '" . $db->real_escape_string($data['title']) . "'";
-    if (isset($data['excerpt'])) $updates[] = "excerpt = '" . $db->real_escape_string($data['excerpt']) . "'";
     if (isset($data['content'])) $updates[] = "content = '" . $db->real_escape_string($data['content']) . "'";
     if (isset($data['featured_image'])) $updates[] = "featured_image = '" . $db->real_escape_string($data['featured_image']) . "'";
     if (isset($data['date_published'])) $updates[] = "date_published = '" . $db->real_escape_string($data['date_published']) . "'";

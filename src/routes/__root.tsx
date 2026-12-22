@@ -136,14 +136,17 @@ function RootComponent() {
     const openEntrance = async () => {
       let entered = false;
       try { entered = window.sessionStorage.getItem("visanix-entered") === "1"; } catch { /* storage unavailable: treat as first visit */ }
+      // Deep links to news articles and admin pages open directly, without the intro journey
+      const path = router.state.location.pathname;
+      const directPage = path.startsWith("/news") || path.startsWith("/admin");
       if (!entered) {
         try { window.sessionStorage.setItem("visanix-entered", "1"); } catch { /* ignored */ }
-        if (router.state.location.pathname !== "/") {
+        if (path !== "/" && !directPage) {
           await router.navigate({ to: "/", replace: true });
         }
       }
       window.scrollTo({ top: 0, behavior: "instant" });
-      if (active) setMode(entered ? "page" : "journey");
+      if (active) setMode(entered || directPage ? "page" : "journey");
     };
     void openEntrance();
     return () => { active = false; };

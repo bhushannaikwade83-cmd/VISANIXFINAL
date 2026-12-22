@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CheckCircle2, Clock, Facebook, Globe, Instagram, Linkedin, Mail, MapPin, Phone, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,16 +9,38 @@ import { Eyebrow, PageHero, headMeta } from "@/components/page-primitives";
 import hero from "@/assets/visanix-hero.jpg";
 
 const WEB3FORMS_KEY = "aa07d903-958b-4b24-9b68-0b34a6d5f830";
+const API_BASE = "https://api1.digitrixmedia.com/visanix";
 
 export const Route = createFileRoute("/contact")({
   head: () => headMeta("Contact Us", "Tell VisaNix where you are going, why you are travelling and when you plan to travel."),
   component: Contact,
 });
 
+interface ContactInfo {
+  phone: string;
+  email: string;
+  alt_email: string;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
+}
+
+interface SocialMedia {
+  id: number;
+  platform: string;
+  url: string;
+  icon: string;
+  active: number;
+}
+
 function Contact() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
+  const [socialMedia, setSocialMedia] = useState<SocialMedia[]>([]);
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -29,6 +51,31 @@ function Contact() {
     type: "",
     message: "",
   });
+
+  useEffect(() => {
+    loadContactData();
+  }, []);
+
+  const loadContactData = async () => {
+    try {
+      const [contactRes, socialRes] = await Promise.all([
+        fetch(`${API_BASE}/api/contact-api.php?action=contact`),
+        fetch(`${API_BASE}/api/contact-api.php?action=social`)
+      ]);
+
+      const contactData = await contactRes.json();
+      const socialData = await socialRes.json();
+
+      if (contactData.success && contactData.data) {
+        setContactInfo(contactData.data);
+      }
+      if (socialData.success && socialData.data) {
+        setSocialMedia(socialData.data);
+      }
+    } catch (err) {
+      console.error("Error loading contact data:", err);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
@@ -118,34 +165,40 @@ function Contact() {
           <aside>
             <Eyebrow>Contact VisaNix</Eyebrow>
             <h2>Visa made effortless.</h2>
-            <div className="contact-detail">
-              <MapPin />
-              <p>
-                <a href="https://www.google.com/maps/search/?api=1&query=Office+No.+35%2C+New+Cine+Prime+Mall%2C+Beverly+Park%2C+Kanakiya+Road%2C+Mira+Road+East%2C+Thane%2C+Maharashtra+401107" target="_blank" rel="noopener noreferrer">
-                  Office No. 35, New Cine Prime Mall, Beverly Park, Kanakiya Road, Mira Road East, Thane, Maharashtra 401107.
-                </a>
-              </p>
-            </div>
-            <div className="contact-detail office-hours">
-              <Clock />
-              <div>
-                <strong>Doors Open</strong>
-                <p>Mon–Fri: 10:00 AM – 7:00 PM</p>
-                <p>Saturdays: 10:00 AM – 4:00 PM</p>
-              </div>
-            </div>
-            <div className="contact-detail">
-              <Phone />
-              <a href="tel:+918591707679">+91 85917 07679</a>
-            </div>
-            <div className="contact-detail">
-              <Mail />
-              <a href="mailto:info@visanix.in">info@visanix.in</a>
-            </div>
-            <div className="contact-detail">
-              <Mail />
-              <a href="mailto:operations@trouvailleservices.com">operations@trouvailleservices.com <small>(Trouvaille)</small></a>
-            </div>
+            {contactInfo && (
+              <>
+                <div className="contact-detail">
+                  <MapPin />
+                  <p>
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contactInfo.address}, ${contactInfo.city}, ${contactInfo.state} ${contactInfo.zip}, ${contactInfo.country}`)}`} target="_blank" rel="noopener noreferrer">
+                      {contactInfo.address}, {contactInfo.city}, {contactInfo.state} {contactInfo.zip}, {contactInfo.country}
+                    </a>
+                  </p>
+                </div>
+                <div className="contact-detail office-hours">
+                  <Clock />
+                  <div>
+                    <strong>Doors Open</strong>
+                    <p>Mon–Fri: 10:00 AM – 7:00 PM</p>
+                    <p>Saturdays: 10:00 AM – 4:00 PM</p>
+                  </div>
+                </div>
+                <div className="contact-detail">
+                  <Phone />
+                  <a href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}>{contactInfo.phone}</a>
+                </div>
+                <div className="contact-detail">
+                  <Mail />
+                  <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
+                </div>
+                {contactInfo.alt_email && (
+                  <div className="contact-detail">
+                    <Mail />
+                    <a href={`mailto:${contactInfo.alt_email}`}>{contactInfo.alt_email} <small>(Trouvaille)</small></a>
+                  </div>
+                )}
+              </>
+            )}
             <div className="contact-detail">
               <Globe />
               <a href="https://www.visanix.in">www.visanix.in</a>
@@ -153,15 +206,30 @@ function Contact() {
             <div className="contact-social">
               <span>Follow Trouvaille</span>
               <div className="footer-social">
-                <a href="https://www.instagram.com/trouvailleservices/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Instagram">
-                  <Instagram />
-                </a>
-                <a href="https://www.linkedin.com/in/trouvaille-visa-services-b500b437a/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on LinkedIn">
-                  <Linkedin />
-                </a>
-                <a href="https://www.facebook.com/profile.php?id=61597740876054" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Facebook">
-                  <Facebook />
-                </a>
+                {socialMedia.length > 0 ? (
+                  socialMedia.map((social) => {
+                    if (social.platform.toLowerCase() === 'instagram') {
+                      return <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Instagram"><Instagram /></a>;
+                    } else if (social.platform.toLowerCase() === 'linkedin') {
+                      return <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on LinkedIn"><Linkedin /></a>;
+                    } else if (social.platform.toLowerCase() === 'facebook') {
+                      return <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Facebook"><Facebook /></a>;
+                    }
+                    return null;
+                  })
+                ) : (
+                  <>
+                    <a href="https://www.instagram.com/trouvailleservices/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Instagram">
+                      <Instagram />
+                    </a>
+                    <a href="https://www.linkedin.com/in/trouvaille-visa-services-b500b437a/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on LinkedIn">
+                      <Linkedin />
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61597740876054" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Facebook">
+                      <Facebook />
+                    </a>
+                  </>
+                )}
               </div>
             </div>
           </aside>
