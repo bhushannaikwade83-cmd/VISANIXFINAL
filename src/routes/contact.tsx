@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CheckCircle2, Clock, Facebook, Globe, Instagram, Linkedin, Mail, MapPin, Phone, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,16 +9,49 @@ import { Eyebrow, PageHero, headMeta } from "@/components/page-primitives";
 import hero from "@/assets/visanix-hero.jpg";
 
 const WEB3FORMS_KEY = "aa07d903-958b-4b24-9b68-0b34a6d5f830";
+const API_BASE = "https://api1.digitrixmedia.com/visanix";
 
 export const Route = createFileRoute("/contact")({
   head: () => headMeta("Contact Us", "Tell VisaNix where you are going, why you are travelling and when you plan to travel."),
   component: Contact,
 });
 
+interface ContactInfo {
+  phone: string;
+  email: string;
+  alt_email: string;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
+}
+
+interface SocialMedia {
+  id: number;
+  platform: string;
+  url: string;
+  icon: string;
+  active: number;
+}
+
+interface Branch {
+  id: number;
+  name: string;
+  city: string;
+  address: string;
+  phone: string;
+  email: string;
+  is_active: number;
+}
+
 function Contact() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
+  const [socialMedia, setSocialMedia] = useState<SocialMedia[]>([]);
+  const [branches, setBranches] = useState<Branch[]>([]);
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -29,6 +62,44 @@ function Contact() {
     type: "",
     message: "",
   });
+
+  useEffect(() => {
+    loadContactData();
+    loadBranches();
+  }, []);
+
+  const loadContactData = async () => {
+    try {
+      const [contactRes, socialRes] = await Promise.all([
+        fetch(`${API_BASE}/api/contact-api.php?action=contact`),
+        fetch(`${API_BASE}/api/contact-api.php?action=social`)
+      ]);
+
+      const contactData = await contactRes.json();
+      const socialData = await socialRes.json();
+
+      if (contactData.success && contactData.data) {
+        setContactInfo(contactData.data);
+      }
+      if (socialData.success && socialData.data) {
+        setSocialMedia(socialData.data);
+      }
+    } catch (err) {
+      console.error("Error loading contact data:", err);
+    }
+  };
+
+  const loadBranches = async () => {
+    try {
+      const response = await fetch(`${API_BASE}/api/branches-api.php?action=list`);
+      const data = await response.json();
+      if (data.success && data.data) {
+        setBranches(data.data);
+      }
+    } catch (err) {
+      console.error("Error loading branches:", err);
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
@@ -103,197 +174,212 @@ function Contact() {
       <section style={{ padding: "100px 0 60px", background: "var(--hero)", color: "var(--hero-foreground)" }}>
         <div className="site-container">
           <p style={{ textTransform: "uppercase", letterSpacing: ".18em", fontSize: ".68rem", fontWeight: "600", color: "var(--primary)", marginBottom: "10px" }}>
-            Let's make your visa journey easier
+            Get in Touch
           </p>
           <h1 style={{ fontSize: "2.5rem", marginBottom: "15px", fontFamily: "var(--font-display)", fontWeight: "400" }}>
-            Your destination. <span style={{ color: "var(--primary)" }}>Our guidance.</span>
+            Contact <span style={{ color: "var(--primary)" }}>VisaNix</span>
           </h1>
           <p style={{ maxWidth: "560px", color: "color-mix(in oklab,var(--hero-foreground) 80%,transparent)", fontSize: "1rem", lineHeight: "1.6" }}>
-            Have a destination in mind? Tell us where you're going, why you're travelling and when you plan to travel. Our team will help you understand the next steps.
+            Tell us where you're going, why you're travelling, and when you plan to travel. Our visa experts are ready to help.
           </p>
         </div>
       </section>
+
       <section className="section">
-        <div className="site-container contact-grid">
-          <aside>
-            <Eyebrow>Contact VisaNix</Eyebrow>
-            <h2>Visa made effortless.</h2>
-            <div className="contact-detail">
-              <MapPin />
-              <p>
-                <a href="https://www.google.com/maps/search/?api=1&query=Office+No.+35%2C+New+Cine+Prime+Mall%2C+Beverly+Park%2C+Kanakiya+Road%2C+Mira+Road+East%2C+Thane%2C+Maharashtra+401107" target="_blank" rel="noopener noreferrer">
-                  Office No. 35, New Cine Prime Mall, Beverly Park, Kanakiya Road, Mira Road East, Thane, Maharashtra 401107.
-                </a>
-              </p>
+        <div className="site-container">
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
+            <div>
+              <h2 style={{ marginBottom: "30px" }}>Send us an Enquiry</h2>
+
+              {sent ? (
+                <div style={{ padding: "30px", background: "var(--secondary)", borderRadius: "8px", textAlign: "center" }}>
+                  <CheckCircle2 size={48} style={{ color: "var(--primary)", margin: "0 auto 15px" }} />
+                  <h3 style={{ marginBottom: "10px" }}>Thank You!</h3>
+                  <p>We've received your enquiry and will get back to you shortly.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} style={{ display: "grid", gap: "15px" }}>
+                  {error && (
+                    <div style={{ padding: "12px", background: "var(--destructive-light, #fee)", color: "var(--destructive, #c33)", borderRadius: "4px", fontSize: "0.9rem", display: "flex", gap: "8px" }}>
+                      <AlertCircle size={18} style={{ flexShrink: 0 }} />
+                      {error}
+                    </div>
+                  )}
+
+                  <div>
+                    <Label htmlFor="name">Name *</Label>
+                    <Input id="name" value={formData.name} onChange={handleChange} placeholder="Your name" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="mobile">Mobile Number *</Label>
+                    <Input id="mobile" type="tel" value={formData.mobile} onChange={handleChange} placeholder="+91 XXXXX XXXXX" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="email">Email Address *</Label>
+                    <Input id="email" type="email" value={formData.email} onChange={handleChange} placeholder="your@email.com" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="destination">Destination Country *</Label>
+                    <Input id="destination" value={formData.destination} onChange={handleChange} placeholder="e.g., Canada, USA, UK" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="purpose">Purpose of Travel *</Label>
+                    <Input id="purpose" value={formData.purpose} onChange={handleChange} placeholder="e.g., Work, Study, Tourism" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="date">Planned Travel Date *</Label>
+                    <Input id="date" type="date" value={formData.date} onChange={handleChange} />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="type">Visa Type Required *</Label>
+                    <Input id="type" value={formData.type} onChange={handleChange} placeholder="e.g., Work Visa, Study Visa" />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="message">Additional Message (Optional)</Label>
+                    <Textarea id="message" value={formData.message} onChange={handleChange} placeholder="Tell us more about your requirements..." style={{ minHeight: "100px" }} />
+                  </div>
+
+                  <Button type="submit" disabled={loading} variant="hero" size="lg">
+                    {loading ? "Sending..." : "Send Enquiry"}
+                  </Button>
+                </form>
+              )}
             </div>
-            <div className="contact-detail office-hours">
-              <Clock />
-              <div>
-                <strong>Doors Open</strong>
-                <p>Mon–Fri: 10:00 AM – 7:00 PM</p>
-                <p>Saturdays: 10:00 AM – 4:00 PM</p>
-              </div>
+
+            <div>
+              <h2 style={{ marginBottom: "30px" }}>Contact Information</h2>
+
+              {contactInfo && (
+                <div style={{ display: "grid", gap: "20px" }}>
+                  {contactInfo.phone && (
+                    <div style={{ display: "flex", gap: "15px" }}>
+                      <Phone size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                      <div>
+                        <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Phone</p>
+                        <a href={`tel:${contactInfo.phone}`} style={{ fontWeight: "600", color: "var(--hero)" }}>
+                          {contactInfo.phone}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contactInfo.email && (
+                    <div style={{ display: "flex", gap: "15px" }}>
+                      <Mail size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                      <div>
+                        <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Email</p>
+                        <a href={`mailto:${contactInfo.email}`} style={{ fontWeight: "600", color: "var(--hero)" }}>
+                          {contactInfo.email}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contactInfo.address && (
+                    <div style={{ display: "flex", gap: "15px" }}>
+                      <MapPin size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                      <div>
+                        <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Address</p>
+                        <p style={{ fontWeight: "600", color: "var(--hero)", margin: 0 }}>
+                          {contactInfo.address}
+                          {contactInfo.city && `, ${contactInfo.city}`}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {socialMedia.length > 0 && (
+                <div style={{ marginTop: "30px", paddingTop: "30px", borderTop: "1px solid var(--border)" }}>
+                  <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", marginBottom: "12px" }}>Follow Us</p>
+                  <div style={{ display: "flex", gap: "15px" }}>
+                    {socialMedia.map((social) => {
+                      const iconProps = { size: 20, style: { color: "var(--hero)" } };
+                      let icon = <Globe {...iconProps} />;
+                      if (social.platform.toLowerCase().includes("facebook")) icon = <Facebook {...iconProps} />;
+                      if (social.platform.toLowerCase().includes("instagram")) icon = <Instagram {...iconProps} />;
+                      if (social.platform.toLowerCase().includes("linkedin")) icon = <Linkedin {...iconProps} />;
+
+                      return (
+                        <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", padding: "8px", borderRadius: "50%", border: "1px solid var(--border)", transition: "all 0.3s" }}>
+                          {icon}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
-            <div className="contact-detail">
-              <Phone />
-              <a href="tel:+918591707679">+91 85917 07679</a>
-            </div>
-            <div className="contact-detail">
-              <Mail />
-              <a href="mailto:info@visanix.in">info@visanix.in</a>
-            </div>
-            <div className="contact-detail">
-              <Mail />
-              <a href="mailto:operations@trouvailleservices.com">operations@trouvailleservices.com <small>(Trouvaille)</small></a>
-            </div>
-            <div className="contact-detail">
-              <Globe />
-              <a href="https://www.visanix.in">www.visanix.in</a>
-            </div>
-            <div className="contact-social">
-              <span>Follow Trouvaille</span>
-              <div className="footer-social">
-                <a href="https://www.instagram.com/trouvailleservices/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Instagram">
-                  <Instagram />
-                </a>
-                <a href="https://www.linkedin.com/in/trouvaille-visa-services-b500b437a/" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on LinkedIn">
-                  <Linkedin />
-                </a>
-                <a href="https://www.facebook.com/profile.php?id=61597740876054" target="_blank" rel="noopener noreferrer" aria-label="Trouvaille on Facebook">
-                  <Facebook />
-                </a>
-              </div>
-            </div>
-          </aside>
-
-          {sent ? (
-        <div className="success-panel">
-          <CheckCircle2 />
-          <h2>Thank you!</h2>
-          <p>✅ Your enquiry has been sent successfully!</p>
-          <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)" }}>
-            We've sent confirmation to <strong>{formData.email}</strong>. Our team will contact you within 24 hours.
-          </p>
-          <Button onClick={() => setSent(false)} variant="outline">
-            Send another enquiry
-          </Button>
-        </div>
-      ) : (
-        <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
-          {error && (
-            <div
-              className="form-wide"
-              style={{
-                background: "var(--destructive)",
-                color: "white",
-                padding: "12px",
-                borderRadius: "8px",
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-              }}
-            >
-              <AlertCircle size={18} />
-              {error}
-            </div>
-          )}
-
-          <div>
-            <Label htmlFor="name">Name *</Label>
-            <Input
-              id="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
           </div>
-
-          <div>
-            <Label htmlFor="mobile">Mobile number *</Label>
-            <Input
-              id="mobile"
-              type="tel"
-              value={formData.mobile}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="email">Email address *</Label>
-            <Input
-              id="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="destination">Destination *</Label>
-            <Input
-              id="destination"
-              value={formData.destination}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="purpose">Purpose of travel *</Label>
-            <Input
-              id="purpose"
-              value={formData.purpose}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div>
-            <Label htmlFor="date">Expected travel date *</Label>
-            <Input
-              id="date"
-              type="date"
-              value={formData.date}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-wide">
-            <Label htmlFor="type">Visa type *</Label>
-            <Input
-              id="type"
-              value={formData.type}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-wide">
-            <Label htmlFor="message">Message (optional)</Label>
-            <Textarea
-              id="message"
-              rows={5}
-              value={formData.message}
-              onChange={handleChange}
-            />
-          </div>
-
-          <Button
-            type="submit"
-            variant="hero"
-            size="lg"
-            disabled={loading}
-            style={{ width: "100%" }}
-          >
-            {loading ? "Sending..." : "Submit enquiry"}
-          </Button>
-        </form>
-        )}
         </div>
       </section>
+
+      {branches.length > 0 && (
+        <section className="section" style={{ background: "var(--secondary)" }}>
+          <div className="site-container">
+            <h2 style={{ textAlign: "center", marginBottom: "40px" }}>Our Branches</h2>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "30px" }}>
+              {branches.map((branch) => (
+                <div
+                  key={branch.id}
+                  style={{
+                    background: "var(--background)",
+                    padding: "25px",
+                    borderRadius: "8px",
+                    border: "1px solid var(--border)",
+                    transition: "transform 0.3s, box-shadow 0.3s"
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = "translateY(-8px)";
+                    e.currentTarget.style.boxShadow = "0 12px 24px rgba(0,0,0,0.1)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = "none";
+                    e.currentTarget.style.boxShadow = "none";
+                  }}
+                >
+                  <h3 style={{ marginBottom: "12px", color: "var(--hero)" }}>{branch.name}</h3>
+
+                  <div style={{ display: "flex", gap: "10px", marginBottom: "15px", fontSize: "0.9rem" }}>
+                    <MapPin size={18} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                    <div>
+                      <p style={{ margin: 0, fontWeight: "600" }}>{branch.city}</p>
+                      <p style={{ margin: "4px 0 0", color: "var(--muted-foreground)" }}>{branch.address}</p>
+                    </div>
+                  </div>
+
+                  {branch.phone && (
+                    <div style={{ display: "flex", gap: "10px", marginBottom: "10px", fontSize: "0.9rem" }}>
+                      <Phone size={18} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                      <a href={`tel:${branch.phone}`} style={{ color: "var(--hero)", textDecoration: "none", fontWeight: "500" }}>
+                        {branch.phone}
+                      </a>
+                    </div>
+                  )}
+
+                  {branch.email && (
+                    <div style={{ display: "flex", gap: "10px", fontSize: "0.9rem" }}>
+                      <Mail size={18} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                      <a href={`mailto:${branch.email}`} style={{ color: "var(--hero)", textDecoration: "none", fontWeight: "500" }}>
+                        {branch.email}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

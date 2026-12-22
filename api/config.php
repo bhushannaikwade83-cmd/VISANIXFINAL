@@ -119,11 +119,19 @@ function verifyJWT($token) {
 }
 
 function getAuthToken() {
-    $headers = getallheaders();
-    if (!isset($headers['Authorization'])) return null;
+    // LiteSpeed / CGI hosts often drop Authorization from getallheaders(),
+    // so check $_SERVER as well.
+    $auth = $_SERVER['HTTP_AUTHORIZATION']
+        ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION']
+        ?? null;
+    if ($auth === null && function_exists('getallheaders')) {
+        $headers = getallheaders();
+        $auth = $headers['Authorization'] ?? $headers['authorization'] ?? null;
+    }
+    if (!$auth) return null;
     $matches = [];
-    if (preg_match('/Bearer\s+(.+)/', $headers['Authorization'], $matches)) {
-        return $matches[1];
+    if (preg_match('/Bearer\s+(.+)/', $auth, $matches)) {
+        return trim($matches[1]);
     }
     return null;
 }

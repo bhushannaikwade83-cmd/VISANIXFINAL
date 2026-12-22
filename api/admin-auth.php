@@ -22,7 +22,9 @@ $action = $_GET['action'] ?? 'login';
 $method = $_SERVER['REQUEST_METHOD'];
 
 function generateToken($email) {
-  return bin2hex(random_bytes(32));
+  // Must be a signed JWT: verifyJWT() in config.php rejects anything else,
+  // which made every protected endpoint (news upload, news, enquiries) return 401.
+  return generateJWT(['email' => $email, 'role' => 'admin']);
 }
 
 try {
