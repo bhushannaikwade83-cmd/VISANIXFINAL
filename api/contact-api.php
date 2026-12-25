@@ -66,6 +66,7 @@ function updateContactInfo($data) {
     $state = $db->real_escape_string($data['state'] ?? '');
     $zip = $db->real_escape_string($data['zip'] ?? '');
     $country = $db->real_escape_string($data['country'] ?? '');
+    $website = $db->real_escape_string($data['website'] ?? '');
 
     $query = "UPDATE contact_info SET
         phone = '$phone',
@@ -75,7 +76,8 @@ function updateContactInfo($data) {
         city = '$city',
         state = '$state',
         zip = '$zip',
-        country = '$country'
+        country = '$country',
+        website = '$website'
         WHERE id = 1";
 
     if ($db->query($query)) {

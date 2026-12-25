@@ -22,15 +22,5 @@ CREATE TABLE IF NOT EXISTS social_media (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Insert default contact info
-INSERT INTO contact_info (phone, email, alt_email, address, city, state, zip, country) 
-VALUES ('+91 85917 07679', 'info@visanix.in', 'operations@trouvailleservices.com', 
-        'Office no 35, Cine Prime Mall, Kanakiya Road, Beverly Park, Mira Road East', 'Thane', 'Maharashtra', '401107', 'India')
-ON DUPLICATE KEY UPDATE phone = VALUES(phone), email = VALUES(email);
-
--- Insert default social media links
-INSERT INTO social_media (platform, url, icon) VALUES
-('instagram', 'https://www.instagram.com/trouvailleservices/', 'instagram'),
-('linkedin', 'https://www.linkedin.com/in/trouvaille-visa-services-b500b437a/', 'linkedin'),
-('facebook', 'https://www.facebook.com/profile.php?id=61597740876054', 'facebook')
-ON DUPLICATE KEY UPDATE url = VALUES(url);
+-- Note: Contact info and social media links are managed via the Admin Dashboard
+-- No hardcoded defaults - populate via admin panel
