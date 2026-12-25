@@ -136,9 +136,9 @@ function RootComponent() {
     const openEntrance = async () => {
       let entered = false;
       try { entered = window.sessionStorage.getItem("visanix-entered") === "1"; } catch { /* storage unavailable: treat as first visit */ }
-      // Deep links to news articles and admin pages open directly, without the intro journey
+      // All non-home pages load directly, without the intro journey
       const path = router.state.location.pathname;
-      const directPage = path.startsWith("/news") || path.startsWith("/admin");
+      const directPage = path !== "/";
       if (!entered) {
         try { window.sessionStorage.setItem("visanix-entered", "1"); } catch { /* ignored */ }
         if (path !== "/" && !directPage) {

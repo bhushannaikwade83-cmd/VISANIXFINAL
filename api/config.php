@@ -1,22 +1,29 @@
 <?php
-// Load .env if present, otherwise use defaults
+// Load .env if present, otherwise use environment variables
 $env = file_exists(__DIR__ . '/.env') ? parse_ini_file(__DIR__ . '/.env') : [];
 
 define('DB_HOST', $env['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost');
 define('DB_USER', $env['DB_USER'] ?? getenv('DB_USER') ?: 'digitrix_visanix');
-define('DB_PASS', $env['DB_PASS'] ?? getenv('DB_PASS') ?: 'visanix@70');
+define('DB_PASS', $env['DB_PASS'] ?? getenv('DB_PASS') ?: '');
 define('DB_NAME', $env['DB_NAME'] ?? getenv('DB_NAME') ?: 'digitrix_visanix');
 define('DB_PORT', $env['DB_PORT'] ?? getenv('DB_PORT') ?: 3306);
 
 define('UPLOAD_DIR', dirname(__DIR__) . '/uploads/');
 define('UPLOAD_URL', 'https://api1.digitrixmedia.com/visanix/uploads/');
-define('JWT_SECRET', $env['JWT_SECRET'] ?? getenv('JWT_SECRET') ?: 'your-secret-key-change-this-in-production');
+define('JWT_SECRET', $env['JWT_SECRET'] ?? getenv('JWT_SECRET') ?: '');
+define('ADMIN_EMAIL', $env['ADMIN_EMAIL'] ?? getenv('ADMIN_EMAIL') ?: 'info@visanix.in');
 
-// CORS Headers - Kashedi's proven pattern
-header('Access-Control-Allow-Origin: *');
+// Allowed CORS origin - restrict to your domain(s)
+$allowed_origins = [$env['CORS_ORIGIN'] ?? getenv('CORS_ORIGIN') ?: 'https://www.visanix.in', 'http://localhost:5173', 'http://localhost:3000'];
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$allowed = in_array($origin, $allowed_origins);
+
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, Accept');
-header('Access-Control-Allow-Credentials: true');
+if ($allowed) {
+    header('Access-Control-Allow-Origin: ' . $origin);
+    header('Access-Control-Allow-Credentials: true');
+}
 header('Content-Type: application/json');
 header('Access-Control-Max-Age: 86400');
 

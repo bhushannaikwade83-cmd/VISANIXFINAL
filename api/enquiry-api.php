@@ -53,13 +53,16 @@ try {
         $enquiry_id = $db->insert_id;
         $stmt->close();
 
-        // Send email notification
-        $admin_email = 'info@visanix.in';
-        $subject = "New Enquiry from $name - VisaNix";
+        // Send email notification - escape headers to prevent injection
+        $admin_email = ADMIN_EMAIL;
+        $subject = "New Enquiry from " . str_replace(["\r", "\n"], '', $name) . " - VisaNix";
         $email_body = "Name: $name\nEmail: $email\nPhone: $phone\nService: $service\n\nMessage:\n$message";
-        $headers = "From: noreply@visanix.in\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8";
 
-        mail($admin_email, $subject, $email_body, $headers);
+        // Remove newlines and carriage returns from email to prevent header injection
+        $safe_email = str_replace(["\r", "\n"], '', $email);
+        $headers = "From: noreply@visanix.in\r\nReply-To: " . $safe_email . "\r\nContent-Type: text/plain; charset=UTF-8";
+
+        @mail($admin_email, $subject, $email_body, $headers);
 
         sendResponse([
             'success' => true,
@@ -80,20 +83,52 @@ try {
         $limit = 20;
         $offset = ($page - 1) * $limit;
 
-        $where = "WHERE is_active = 1";
+        $where_clause = "is_active = 1";
+        $types = "";
+        $params = [];
+
         if ($status !== 'all' && in_array($status, ['new', 'read', 'responded'])) {
-            $where = "WHERE status = '$status' AND is_active = 1";
+            $where_clause = "status = ? AND is_active = 1";
+            $types = "s";
+            $params = [$status];
         }
 
-        $count_result = $db->query("SELECT COUNT(*) as total FROM enquiries $where");
+        $count_query = "SELECT COUNT(*) as total FROM enquiries WHERE " . $where_clause;
+        $count_stmt = $db->prepare($count_query);
+        if ($types) {
+            $count_stmt->bind_param($types, ...$params);
+        }
+        $count_stmt->execute();
+        $count_result = $count_stmt->get_result();
         $count_row = $count_result->fetch_assoc();
         $total = $count_row['total'];
+        $count_stmt->close();
 
-        $result = $db->query("SELECT * FROM enquiries $where ORDER BY created_at DESC LIMIT $offset, $limit");
+        $query = "SELECT * FROM enquiries WHERE " . $where_clause . " ORDER BY created_at DESC LIMIT ?, ?";
+        $stmt = $db->prepare($query);
+        if (!$stmt) {
+            error_log('Enquiry list prepare failed: ' . $db->error);
+            sendResponse(['error' => 'Server error'], 500);
+        }
+
+        if ($types) {
+            $stmt->bind_param($types . "ii", ...$params, $offset, $limit);
+        } else {
+            $stmt->bind_param("ii", $offset, $limit);
+        }
+
+        if (!$stmt->execute()) {
+            error_log('Enquiry list execute failed: ' . $stmt->error);
+            $stmt->close();
+            sendResponse(['error' => 'Server error'], 500);
+        }
+
+        $result = $stmt->get_result();
         $enquiries = [];
         while ($row = $result->fetch_assoc()) {
             $enquiries[] = $row;
         }
+        $stmt->close();
 
         sendResponse([
             'success' => true,

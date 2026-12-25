@@ -187,8 +187,8 @@ function Contact() {
 
       <section className="section">
         <div className="site-container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
-            <div>
+          <div style={{ display: "flex", flexDirection: "row", gap: "60px", alignItems: "flex-start", flexWrap: "wrap" }} className="contact-layout">
+            <div style={{ order: 1, minWidth: "0" }} className="contact-form-wrapper">
               <h2 style={{ marginBottom: "30px" }}>Send us an Enquiry</h2>
 
               {sent ? (
@@ -253,7 +253,7 @@ function Contact() {
               )}
             </div>
 
-            <div>
+            <div style={{ order: 2, minWidth: "0" }} className="contact-info-wrapper">
               <h2 style={{ marginBottom: "30px" }}>Contact Information</h2>
 
               {contactInfo && (
@@ -287,10 +287,15 @@ function Contact() {
                       <MapPin size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
                       <div>
                         <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Address</p>
-                        <p style={{ fontWeight: "600", color: "var(--hero)", margin: 0 }}>
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contactInfo.address}, ${contactInfo.city}, ${contactInfo.state} ${contactInfo.zip}, ${contactInfo.country}`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ fontWeight: "600", color: "var(--hero)", margin: 0, textDecoration: "none", cursor: "pointer" }}
+                        >
                           {contactInfo.address}
                           {contactInfo.city && `, ${contactInfo.city}`}
-                        </p>
+                        </a>
                       </div>
                     </div>
                   )}

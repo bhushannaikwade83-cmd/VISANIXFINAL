@@ -79,9 +79,9 @@
 .footer .brand-plate .brand-logo{height:52px}.footer .brand-venture{font-size:.56rem}
 .footer .footer-sub{margin-top:18px}.footer-grid a[href^="tel"],.footer-grid a[href^="mailto"]{font-size:.85rem}
 
-.side-nav{position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:60;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:color-mix(in oklab,var(--hero) 95%,transparent);backdrop-filter:blur(14px);border-right:1px solid color-mix(in oklab,var(--primary) 45%,transparent);box-shadow:8px 0 40px color-mix(in oklab,var(--hero) 40%,transparent);padding:40px 18px 28px;overflow-y:auto;transform:translateX(-105%);opacity:0;visibility:hidden;transition:transform .45s var(--motion-ease),opacity .3s ease,visibility .45s}.side-nav.is-open{transform:none;opacity:1;visibility:visible}
+.side-nav{position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:9998;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:color-mix(in oklab,var(--hero) 95%,transparent);backdrop-filter:blur(14px);border-right:1px solid color-mix(in oklab,var(--primary) 45%,transparent);box-shadow:8px 0 40px color-mix(in oklab,var(--hero) 40%,transparent);padding:40px 18px 28px;overflow-y:auto;transform:translateX(-105%);opacity:0;visibility:hidden;transition:transform .45s var(--motion-ease),opacity .3s ease,visibility .45s;pointer-events:none}.side-nav.is-open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
 .side-nav-list{display:grid;gap:2px}
-.side-link{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 12px;border:0;background:none;text-align:left;font:inherit;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--hero-foreground);cursor:pointer;border-radius:4px;border-left:2px solid transparent;transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast)}
+.side-link{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 12px;border:0;background:none;text-align:left;font:inherit;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--hero-foreground);cursor:pointer;border-radius:4px;border-left:2px solid transparent;transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast);pointer-events:auto}
 .side-link:hover,.side-link.is-active,.side-link[data-status=active]{color:var(--accent);background:color-mix(in oklab,var(--hero-foreground) 7%,transparent);border-left-color:var(--primary)}
 .side-link svg{width:14px;height:14px;transition:transform var(--motion-fast) var(--motion-ease)}
 .side-group.is-open .side-toggle svg{transform:rotate(180deg)}
@@ -125,7 +125,7 @@
 .float-menu-btn.is-hidden{opacity:0;pointer-events:none}
 .float-menu-btn.side-close{position:static;transform:none;align-self:flex-start;animation:none;gap:0;padding:15px 14px}
 .float-menu-btn.side-close span:first-child{transform:rotate(45deg) translateY(1px)}.float-menu-btn.side-close span:last-child{transform:rotate(-45deg) translateY(-1px)}
-.side-backdrop{display:block;position:fixed;inset:0;z-index:59;border:0;background:color-mix(in oklab,var(--hero) 45%,transparent);animation:shade-in .3s ease both}
+.side-backdrop{display:block;position:fixed;inset:0;z-index:9997;border:0;background:color-mix(in oklab,var(--hero) 45%,transparent);animation:shade-in .3s ease both;pointer-events:auto}
 @keyframes float-in{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
 .float-menu-btn{animation-name:float-in-mid}@keyframes float-in-mid{from{opacity:0;transform:translateY(-50%) translateX(-14px)}to{opacity:1;transform:translateY(-50%)}}
 .float-menu-btn.side-close{animation:none}
@@ -147,6 +147,11 @@
 /* Same logo treatment on the video-page header and footer as the floating logo */
 .brand-link .brand-plate,.footer .brand-plate{padding:6px 12px;border-radius:10px;border:1px solid transparent;transition:background .35s ease,border-color .35s ease}
 .brand-link:hover .brand-plate,.brand-link:focus-visible .brand-plate,.footer .brand-plate:hover{background:var(--warm-ivory);border-color:var(--primary)}
+
+/* Contact page layout */
+.contact-form-wrapper,.contact-info-wrapper{flex:1 1 calc(50% - 30px)}
+/* Mobile: stack vertically, full width */
+@media(max-width:1000px){.contact-layout{flex-direction:column;gap:40px}.contact-form-wrapper,.contact-info-wrapper{flex:1 1 100%}}
 
 /* Admin panel login */
 .admin-login-container{min-height:100svh;display:flex;align-items:center;justify-content:center;background:var(--background);padding:20px}

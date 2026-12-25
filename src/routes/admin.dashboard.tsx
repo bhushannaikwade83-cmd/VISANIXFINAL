@@ -366,7 +366,6 @@ function AdminDashboard() {
     { id: "contact", label: "Contact Info", icon: MessageSquare, description: "Manage contact details" },
     { id: "branches", label: "Branches", icon: Building, description: "Manage office branches" },
     { id: "social", label: "Social Media", icon: Users, description: "Manage social media links" },
-    { id: "enquiries", label: "Enquiries", icon: MessageSquare, description: "View form submissions" },
     { id: "settings", label: "Settings", icon: Settings, description: "System settings" },
   ];
 
@@ -682,11 +681,11 @@ function AdminDashboard() {
             </div>
           </div>
         );
-      case "enquiries":
+      case "branches":
         return (
           <div style={{ padding: "2rem" }}>
-            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>Enquiries</h2>
-            <p style={{ color: "var(--muted-foreground)", marginBottom: "2rem" }}>View all form submissions from customers</p>
+            <h2 style={{ fontSize: "1.75rem", fontWeight: "600", marginBottom: "1rem" }}>Office Branches</h2>
+            <p style={{ color: "var(--muted-foreground)", marginBottom: "2rem" }}>Manage office branch locations</p>
             <div style={{ background: "var(--muted)", padding: "2rem", borderRadius: "8px", textAlign: "center", color: "var(--muted-foreground)" }}>
               <p>Coming soon...</p>
             </div>
