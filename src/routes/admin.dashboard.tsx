@@ -634,6 +634,10 @@ function AdminDashboard() {
                 <input type="email" value={contactInfo.alt_email} onChange={(e) => setContactInfo({...contactInfo, alt_email: e.target.value})} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
               </div>
               <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>Website</label>
+                <input type="url" value={contactInfo.website || ""} onChange={(e) => setContactInfo({...contactInfo, website: e.target.value})} placeholder="https://www.visanix.in" style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
+              </div>
+              <div style={{ marginBottom: "1rem" }}>
                 <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600" }}>Address</label>
                 <textarea value={contactInfo.address} onChange={(e) => setContactInfo({...contactInfo, address: e.target.value})} rows={3} style={{ width: "100%", padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit" }} />
               </div>
@@ -717,7 +721,7 @@ function AdminDashboard() {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "var(--background)" }} className="admin-panel">
+    <div style={{ display: "flex", minHeight: "100vh", background: "linear-gradient(135deg, var(--background) 0%, color-mix(in oklab, var(--background) 90%, var(--hero)) 100%)" }} className="admin-panel">
       <style>{`
         .admin-panel {
           background-image: none !important;
@@ -740,24 +744,50 @@ function AdminDashboard() {
         [id*="logo"] {
           display: none !important;
         }
+        @keyframes slideIn {
+          from { opacity: 0; transform: translateX(-20px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        .admin-sidebar {
+          animation: slideIn 0.3s ease-out;
+        }
+        .admin-topbar {
+          animation: fadeIn 0.3s ease-out;
+        }
+        .admin-content {
+          animation: fadeIn 0.4s ease-out 0.1s both;
+        }
       `}</style>
+
       {/* Sidebar */}
       <div
+        className="admin-sidebar"
         style={{
-          width: sidebarOpen ? "250px" : "0",
-          background: "var(--muted)",
-          borderRight: "1px solid var(--border)",
+          width: sidebarOpen ? "280px" : "0",
+          background: "var(--background)",
+          borderRight: "2px solid var(--primary)",
           transition: "width 0.3s ease",
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
+          boxShadow: "4px 0 20px rgba(0, 0, 0, 0.1)",
         }}
       >
-        <div style={{ padding: "1.5rem", borderBottom: "1px solid var(--border)" }}>
-          <h1 style={{ fontSize: "1.25rem", fontWeight: "600", margin: "0" }}>VisaNix Admin</h1>
+        {/* Sidebar Header */}
+        <div style={{ padding: "2rem 1.5rem", borderBottom: "2px solid var(--primary)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.5rem" }}>
+            <div style={{ width: "40px", height: "40px", borderRadius: "12px", background: "linear-gradient(135deg, var(--hero) 0%, var(--primary) 100%)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "700", fontSize: "1.3rem", boxShadow: "0 4px 12px rgba(var(--primary-rgb), 0.3)" }}>V</div>
+            <h1 style={{ fontSize: "1.4rem", fontWeight: "700", margin: "0", color: "var(--hero)", letterSpacing: "0.5px" }}>VisaNix</h1>
+          </div>
+          <p style={{ fontSize: "0.75rem", color: "var(--muted-foreground)", margin: "0", textTransform: "uppercase", letterSpacing: "1px", fontWeight: "600" }}>Admin Panel</p>
         </div>
 
-        <nav style={{ flex: 1, padding: "1rem", overflow: "auto" }}>
+        {/* Navigation */}
+        <nav style={{ flex: 1, padding: "1.5rem", overflow: "auto" }}>
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeMenu === item.id;
@@ -769,62 +799,71 @@ function AdminDashboard() {
                   width: "100%",
                   display: "flex",
                   alignItems: "center",
-                  gap: "0.75rem",
-                  padding: "0.75rem",
-                  marginBottom: "0.5rem",
-                  border: "none",
-                  background: isActive ? "var(--primary)" : "transparent",
-                  color: isActive ? "var(--primary-foreground)" : "var(--foreground)",
-                  borderRadius: "6px",
+                  gap: "1rem",
+                  padding: "12px 1rem",
+                  marginBottom: "0.75rem",
+                  border: "2px solid transparent",
+                  background: isActive ? "var(--secondary)" : "transparent",
+                  borderColor: isActive ? "var(--primary)" : "transparent",
+                  color: isActive ? "var(--hero)" : "var(--muted-foreground)",
+                  borderRadius: "10px",
                   cursor: "pointer",
                   fontSize: "0.95rem",
-                  fontWeight: "500",
-                  transition: "all 0.2s",
+                  fontWeight: isActive ? "700" : "600",
+                  transition: "all 0.3s ease",
+                  boxShadow: isActive ? "0 4px 15px rgba(var(--primary-rgb), 0.2)" : "none",
                 }}
                 onMouseOver={(e) => {
                   if (!isActive) {
-                    e.currentTarget.style.background = "var(--accent)";
+                    e.currentTarget.style.background = "var(--secondary)";
+                    e.currentTarget.style.borderColor = "var(--primary)";
+                    e.currentTarget.style.transform = "translateX(4px)";
                   }
                 }}
                 onMouseOut={(e) => {
                   if (!isActive) {
                     e.currentTarget.style.background = "transparent";
+                    e.currentTarget.style.borderColor = "transparent";
+                    e.currentTarget.style.transform = "translateX(0)";
                   }
                 }}
               >
-                <Icon size={18} />
+                <Icon size={20} style={{ color: isActive ? "var(--primary)" : "var(--muted-foreground)" }} />
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div style={{ padding: "1rem", borderTop: "1px solid var(--border)" }}>
+        {/* Logout Button */}
+        <div style={{ padding: "1.5rem", borderTop: "2px solid var(--primary)" }}>
           <button
             onClick={handleLogout}
             style={{
               width: "100%",
               display: "flex",
               alignItems: "center",
-              gap: "0.75rem",
-              padding: "0.75rem",
-              border: "none",
-              background: "transparent",
-              color: "var(--destructive)",
-              borderRadius: "6px",
+              gap: "1rem",
+              padding: "12px 1rem",
+              border: "2px solid #dc2626",
+              background: "rgba(220, 38, 38, 0.05)",
+              color: "#dc2626",
+              borderRadius: "10px",
               cursor: "pointer",
               fontSize: "0.95rem",
-              fontWeight: "500",
-              transition: "all 0.2s",
+              fontWeight: "700",
+              transition: "all 0.3s ease",
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.background = "var(--destructive-light, rgba(220, 38, 38, 0.1))";
+              e.currentTarget.style.background = "rgba(220, 38, 38, 0.1)";
+              e.currentTarget.style.transform = "translateX(4px)";
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.background = "transparent";
+              e.currentTarget.style.background = "rgba(220, 38, 38, 0.05)";
+              e.currentTarget.style.transform = "translateX(0)";
             }}
           >
-            <LogOut size={18} />
+            <LogOut size={20} />
             <span>Logout</span>
           </button>
         </div>
@@ -834,13 +873,16 @@ function AdminDashboard() {
       <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
         {/* Top Bar */}
         <div
+          className="admin-topbar"
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "1rem 2rem",
-            borderBottom: "1px solid var(--border)",
-            background: "var(--background)",
+            padding: "1.5rem 2rem",
+            background: "rgba(255, 255, 255, 0.5)",
+            backdropFilter: "blur(10px)",
+            borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+            boxShadow: "0 2px 10px rgba(0, 0, 0, 0.05)",
           }}
         >
           <button
@@ -851,21 +893,29 @@ function AdminDashboard() {
               cursor: "pointer",
               color: "var(--foreground)",
               padding: "0.5rem",
+              transition: "all 0.3s ease",
+              borderRadius: "8px",
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.background = "rgba(0, 0, 0, 0.05)";
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.background = "transparent";
             }}
           >
             {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <span style={{ color: "var(--muted-foreground)", fontSize: "0.9rem" }}>Welcome, {username}</span>
-            <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--primary-foreground)", fontWeight: "600" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+            <span style={{ color: "var(--muted-foreground)", fontSize: "0.95rem", fontWeight: "500" }}>👋 Welcome back, <strong style={{ color: "var(--hero)" }}>{username}</strong></span>
+            <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "linear-gradient(135deg, var(--hero) 0%, var(--primary) 100%)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "700", fontSize: "1.2rem", boxShadow: "0 4px 12px rgba(var(--primary-rgb), 0.3)" }}>
               {username.charAt(0).toUpperCase()}
             </div>
           </div>
         </div>
 
         {/* Page Content */}
-        <div style={{ flex: 1, overflow: "auto" }}>
+        <div className="admin-content" style={{ flex: 1, overflow: "auto", padding: "2rem" }}>
           {renderContent()}
         </div>
       </div>

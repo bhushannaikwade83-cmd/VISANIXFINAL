@@ -25,6 +25,7 @@ interface ContactInfo {
   state: string;
   zip: string;
   country: string;
+  website?: string;
 }
 
 interface SocialMedia {
@@ -189,7 +190,7 @@ function Contact() {
         <div className="site-container">
           <div style={{ display: "flex", flexDirection: "row", gap: "60px", alignItems: "flex-start", flexWrap: "wrap" }} className="contact-layout">
             <div style={{ order: 1, minWidth: "0" }} className="contact-form-wrapper">
-              <h2 style={{ marginBottom: "30px" }}>Send us an Enquiry</h2>
+              <h2 style={{ marginBottom: "30px", textAlign: "center" }}>Send us an Enquiry</h2>
 
               {sent ? (
                 <div style={{ padding: "30px", background: "var(--secondary)", borderRadius: "8px", textAlign: "center" }}>
@@ -254,16 +255,18 @@ function Contact() {
             </div>
 
             <div style={{ order: 2, minWidth: "0" }} className="contact-info-wrapper">
-              <h2 style={{ marginBottom: "30px" }}>Contact Information</h2>
+              <h2 style={{ marginBottom: "30px", textAlign: "center" }}>Contact Information</h2>
 
               {contactInfo && (
-                <div style={{ display: "grid", gap: "20px" }}>
+                <div style={{ display: "grid", gap: "15px" }}>
                   {contactInfo.phone && (
-                    <div style={{ display: "flex", gap: "15px" }}>
-                      <Phone size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                    <div style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", transition: "all 0.3s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", background: "var(--primary)", borderRadius: "50%", flexShrink: 0 }}>
+                        <Phone size={24} style={{ color: "white" }} />
+                      </div>
                       <div>
-                        <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Phone</p>
-                        <a href={`tel:${contactInfo.phone}`} style={{ fontWeight: "600", color: "var(--hero)" }}>
+                        <p style={{ fontSize: "0.85rem", color: "var(--muted-foreground)", margin: "0 0 6px", fontWeight: "500", textTransform: "uppercase", letterSpacing: "0.5px" }}>Phone</p>
+                        <a href={`tel:${contactInfo.phone}`} style={{ fontWeight: "600", color: "var(--hero)", fontSize: "1.05rem", textDecoration: "none" }}>
                           {contactInfo.phone}
                         </a>
                       </div>
@@ -271,30 +274,61 @@ function Contact() {
                   )}
 
                   {contactInfo.email && (
-                    <div style={{ display: "flex", gap: "15px" }}>
-                      <Mail size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                    <div style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", transition: "all 0.3s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", background: "var(--primary)", borderRadius: "50%", flexShrink: 0 }}>
+                        <Mail size={24} style={{ color: "white" }} />
+                      </div>
                       <div>
-                        <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Email</p>
-                        <a href={`mailto:${contactInfo.email}`} style={{ fontWeight: "600", color: "var(--hero)" }}>
+                        <p style={{ fontSize: "0.85rem", color: "var(--muted-foreground)", margin: "0 0 6px", fontWeight: "500", textTransform: "uppercase", letterSpacing: "0.5px" }}>Email</p>
+                        <a href={`mailto:${contactInfo.email}`} style={{ fontWeight: "600", color: "var(--hero)", fontSize: "1.05rem", textDecoration: "none" }}>
                           {contactInfo.email}
                         </a>
                       </div>
                     </div>
                   )}
 
-                  {contactInfo.address && (
-                    <div style={{ display: "flex", gap: "15px" }}>
-                      <MapPin size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                  {contactInfo.alt_email && (
+                    <div style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", transition: "all 0.3s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", background: "var(--primary)", borderRadius: "50%", flexShrink: 0 }}>
+                        <Mail size={24} style={{ color: "white" }} />
+                      </div>
                       <div>
-                        <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Address</p>
+                        <p style={{ fontSize: "0.85rem", color: "var(--muted-foreground)", margin: "0 0 6px", fontWeight: "500", textTransform: "uppercase", letterSpacing: "0.5px" }}>Trouvaile Email</p>
+                        <a href={`mailto:${contactInfo.alt_email}`} style={{ fontWeight: "600", color: "var(--hero)", fontSize: "1.05rem", textDecoration: "none" }}>
+                          {contactInfo.alt_email}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contactInfo.address && (
+                    <div style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", transition: "all 0.3s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", background: "var(--primary)", borderRadius: "50%", flexShrink: 0 }}>
+                        <MapPin size={24} style={{ color: "white" }} />
+                      </div>
+                      <div>
+                        <p style={{ fontSize: "0.85rem", color: "var(--muted-foreground)", margin: "0 0 6px", fontWeight: "500", textTransform: "uppercase", letterSpacing: "0.5px" }}>Address</p>
                         <a
                           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contactInfo.address}, ${contactInfo.city}, ${contactInfo.state} ${contactInfo.zip}, ${contactInfo.country}`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ fontWeight: "600", color: "var(--hero)", margin: 0, textDecoration: "none", cursor: "pointer" }}
+                          style={{ fontWeight: "600", color: "var(--hero)", fontSize: "1.05rem", textDecoration: "none" }}
                         >
                           {contactInfo.address}
-                          {contactInfo.city && `, ${contactInfo.city}`}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contactInfo.website && (
+                    <div style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", transition: "all 0.3s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", background: "var(--primary)", borderRadius: "50%", flexShrink: 0 }}>
+                        <Globe size={24} style={{ color: "white" }} />
+                      </div>
+                      <div>
+                        <p style={{ fontSize: "0.85rem", color: "var(--muted-foreground)", margin: "0 0 6px", fontWeight: "500", textTransform: "uppercase", letterSpacing: "0.5px" }}>Website</p>
+                        <a href={contactInfo.website} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "600", color: "var(--hero)", fontSize: "1.05rem", textDecoration: "none" }}>
+                          {contactInfo.website.replace(/^https?:\/\//, "")}
                         </a>
                       </div>
                     </div>
@@ -303,18 +337,28 @@ function Contact() {
               )}
 
               {socialMedia.length > 0 && (
-                <div style={{ marginTop: "30px", paddingTop: "30px", borderTop: "1px solid var(--border)" }}>
-                  <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", marginBottom: "12px" }}>Follow Us</p>
-                  <div style={{ display: "flex", gap: "15px" }}>
+                <div style={{ marginTop: "30px", paddingTop: "30px", borderTop: "1px solid var(--border)", textAlign: "center" }}>
+                  <p style={{ fontSize: "0.85rem", color: "var(--muted-foreground)", marginBottom: "20px", fontWeight: "500", textTransform: "uppercase", letterSpacing: "0.5px" }}>Follow Us on Social Media</p>
+                  <div style={{ display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap" }}>
                     {socialMedia.map((social) => {
-                      const iconProps = { size: 20, style: { color: "var(--hero)" } };
+                      const iconProps = { size: 24, style: { color: "white" } };
                       let icon = <Globe {...iconProps} />;
-                      if (social.platform.toLowerCase().includes("facebook")) icon = <Facebook {...iconProps} />;
-                      if (social.platform.toLowerCase().includes("instagram")) icon = <Instagram {...iconProps} />;
-                      if (social.platform.toLowerCase().includes("linkedin")) icon = <Linkedin {...iconProps} />;
+                      let platform = "Website";
+                      if (social.platform.toLowerCase().includes("facebook")) {
+                        icon = <Facebook {...iconProps} />;
+                        platform = "Facebook";
+                      }
+                      if (social.platform.toLowerCase().includes("instagram")) {
+                        icon = <Instagram {...iconProps} />;
+                        platform = "Instagram";
+                      }
+                      if (social.platform.toLowerCase().includes("linkedin")) {
+                        icon = <Linkedin {...iconProps} />;
+                        platform = "LinkedIn";
+                      }
 
                       return (
-                        <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", padding: "8px", borderRadius: "50%", border: "1px solid var(--border)", transition: "all 0.3s" }}>
+                        <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" title={platform} style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "56px", height: "56px", background: "var(--primary)", borderRadius: "50%", border: "none", transition: "all 0.3s", cursor: "pointer", textDecoration: "none" }} onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.15)"; e.currentTarget.style.boxShadow = "0 8px 16px rgba(0,0,0,0.2)"; }} onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "none"; }}>
                           {icon}
                         </a>
                       );
