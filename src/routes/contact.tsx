@@ -302,10 +302,6 @@ function Contact() {
                   )}
 
                   {contactInfo.address && (
-                    <div style={{ display: "flex", gap: "15px" }}>
-                      <MapPin size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
-
-                  {contactInfo.address && (
                     <div style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", transition: "all 0.3s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", background: "var(--primary)", borderRadius: "50%", flexShrink: 0 }}>
                         <MapPin size={24} style={{ color: "white" }} />
