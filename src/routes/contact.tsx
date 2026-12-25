@@ -282,6 +282,18 @@ function Contact() {
                     </div>
                   )}
 
+                  {contactInfo.alt_email && (
+                    <div style={{ display: "flex", gap: "15px" }}>
+                      <Mail size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
+                      <div>
+                        <p style={{ fontSize: "0.9rem", color: "var(--muted-foreground)", margin: "0 0 4px" }}>Alternative Email</p>
+                        <a href={`mailto:${contactInfo.alt_email}`} style={{ fontWeight: "600", color: "var(--hero)" }}>
+                          {contactInfo.alt_email}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
                   {contactInfo.address && (
                     <div style={{ display: "flex", gap: "15px" }}>
                       <MapPin size={24} style={{ color: "var(--primary)", flexShrink: 0 }} />
