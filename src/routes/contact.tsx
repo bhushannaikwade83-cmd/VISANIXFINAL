@@ -53,6 +53,7 @@ function Contact() {
   const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
   const [socialMedia, setSocialMedia] = useState<SocialMedia[]>([]);
   const [branches, setBranches] = useState<Branch[]>([]);
+  const [contactLoading, setContactLoading] = useState(true);
   const [formData, setFormData] = useState({
     name: "",
     mobile: "",
@@ -87,6 +88,8 @@ function Contact() {
       }
     } catch (err) {
       console.error("Error loading contact data:", err);
+    } finally {
+      setContactLoading(false);
     }
   };
 
@@ -172,6 +175,12 @@ function Contact() {
 
   return (
     <>
+      <style>{`
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.6; }
+        }
+      `}</style>
       <section style={{ padding: "100px 0 60px", background: "var(--hero)", color: "var(--hero-foreground)" }}>
         <div className="site-container">
           <p style={{ textTransform: "uppercase", letterSpacing: ".18em", fontSize: ".68rem", fontWeight: "600", color: "var(--primary)", marginBottom: "10px" }}>
@@ -257,7 +266,19 @@ function Contact() {
             <div style={{ order: 2, minWidth: "0" }} className="contact-info-wrapper">
               <h2 style={{ marginBottom: "30px", textAlign: "center" }}>Contact Information</h2>
 
-              {contactInfo && (
+              {contactLoading ? (
+                <div style={{ display: "grid", gap: "15px" }}>
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", animation: "pulse 2s infinite" }}>
+                      <div style={{ width: "48px", height: "48px", background: "var(--border)", borderRadius: "50%", flexShrink: 0 }} />
+                      <div style={{ flex: 1 }}>
+                        <div style={{ height: "12px", background: "var(--border)", borderRadius: "4px", marginBottom: "8px", width: "60%" }} />
+                        <div style={{ height: "16px", background: "var(--border)", borderRadius: "4px", width: "80%" }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : contactInfo && (
                 <div style={{ display: "grid", gap: "15px" }}>
                   {contactInfo.phone && (
                     <div style={{ display: "flex", gap: "15px", padding: "16px", background: "var(--secondary)", borderRadius: "8px", border: "1px solid var(--border)", transition: "all 0.3s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--primary)"; e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}>
